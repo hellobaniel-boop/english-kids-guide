@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>390 미리보기</title>
+<style>
+  html,body{margin:0;background:#e9e3da;font:12px/1.4 -apple-system,system-ui,sans-serif;color:#5b4a3c}
+  .wrap{padding:12px;display:flex;gap:12px;flex-wrap:wrap}
+  .phone{width:390px}
+  .cap{font-weight:700;margin:0 0 6px 2px}
+  iframe{width:390px;height:844px;border:0;border-radius:22px;background:#fffdf8;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+</style>
+<div class="wrap" id="wrap"></div>
+<script>
+  const tabs = [["stage1","1단계"],["stage2","2단계"],["stage3","3단계"],["bedtime","베드타임"]];
+  const only = new URLSearchParams(location.search).get("tab");
+  const list = only ? tabs.filter(t => t[0] === only) : tabs;
+  document.getElementById("wrap").innerHTML = list.map(([id, label]) =>
+    '<div class="phone"><p class="cap">' + label + ' · 390×844</p>' +
+    '<iframe src="./index.html?tab=' + id + '&amp;v=1203" title="' + label + '"></iframe></div>').join("");
+</script>
+</html>

@@ -412,8 +412,9 @@ DATA.ort.videos.forEach(v => { if (!VINDEX.has(v.vid)) VINDEX.set(v.vid, {v, s: 
 function seriesOf(vid){ return VINDEX.get(vid); }
 
 /* ---------- state ---------- */
-let tab = 'stage1';
-let topic = 'all';
+const QS = new URLSearchParams(location.search);
+let tab = DATA.tabs.some(t => t.id === QS.get('tab')) ? QS.get('tab') : 'stage1';
+let topic = QS.get('topic') || 'all';
 let favOnly = false;
 
 /* ---------- hero stats ---------- */

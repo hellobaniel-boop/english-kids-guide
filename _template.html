@@ -161,6 +161,12 @@ body{
   border-radius:13px; padding:7px; cursor:pointer; min-height:64px; transition:.14s; position:relative;
 }
 .vrow:active{transform:scale(.99); background:var(--cream2)}
+.vlink{display:flex; align-items:center; gap:10px; flex:1; min-width:0; text-decoration:none; color:inherit}
+.vlink:active{opacity:.85}
+.newtab{
+  flex:none; font-size:9.4px; font-weight:800; color:var(--wood-deep); background:var(--wood-soft);
+  border-radius:6px; padding:3px 5px; line-height:1.2;
+}
 .vthumb{
   position:relative; width:104px; height:59px; flex:none; border-radius:9px; overflow:hidden;
   background:linear-gradient(135deg,#F3E4D2,#E8D3BA);
@@ -373,14 +379,22 @@ const embedOf = (v) => 'https://www.youtube-nocookie.com/embed/' + v.vid + '?rel
 
 function toSec(d){ const m = String(d||'').match(/^(?:(\d+):)?(\d{1,2}):(\d{1,2})$/); if(!m) return null; return m[1] ? (+m[1])*3600 + (+m[2])*60 + (+m[3]) : (+m[2])*60 + (+m[3]); }
 function fmtSec(s){ const m = Math.floor(s/60), r = s%60; return m + ':' + String(r).padStart(2,'0'); }
+function lenText(s){
+  if (s == null) return '';
+  if (s < 90) return '1분';
+  if (s < 3600) return Math.round(s/60) + '분';
+  const h = Math.floor(s/3600), m = Math.round((s%3600)/60);
+  return h + '시간' + (m ? ' ' + m + '분' : '');
+}
 function durRange(vids){
-  const secs = vids.map(v => toSec(v.dur)).filter(x => x != null).sort((a,b)=>a-b);
-  if (!secs.length) return '';
+  const all = vids.map(v => toSec(v.dur)).filter(x => x != null).sort((a,b)=>a-b);
+  if (!all.length) return '';
+  // 45분 넘는 '모음' 영상은 한 편 길이에서 제외 (끄기 타이밍 판단용)
+  const eps = all.filter(s => s <= 45*60);
+  const secs = eps.length ? eps : all;
   const a = secs[0], b = secs[secs.length-1];
-  if (b - a <= 30) return '한 편 ' + fmtSec(a);
-  if (a >= 3600) return '한 편 ' + Math.round(a/3600) + '~' + Math.round(b/3600) + '시간';
-  if (Math.floor(a/60) === Math.floor(b/60)) return '한 편 ' + Math.floor(a/60) + '~' + Math.ceil(b/60) + '분';
-  return Math.floor(a/60) + '~' + Math.ceil(b/60) + '분';
+  if (b - a < 60) return '한 편 ' + lenText(a);
+  return lenText(a) + '~' + lenText(b);
 }
 
 /* ---------- storage ---------- */
@@ -407,7 +421,7 @@ $('#stats').innerHTML = [
   '<span class="stat">시리즈 <b>' + STATS.seriesAll + '개</b></span>',
   '<span class="stat">영상 <b>' + STATS.videos + '편</b></span>',
   '<span class="stat">임베드 재생 <b>' + STATS.embed + '편</b></span>',
-  '<span class="stat">새 창 링크 <b>' + STATS.linkOnly + '곳</b></span>'
+  '<span class="stat">새 창 링크 <b>' + STATS.linkOnly + '개</b></span>'
 ].join('');
 $('#checkedAt').textContent = DATA.checkedAt;
 
@@ -453,28 +467,36 @@ function videoRow(v, opts){
   if (opts.seriesName) meta.push(opts.seriesName);
   if (v.seasonal) meta.push(v.seasonal + ' 한정');
   else if (v.note) meta.push(v.note);
-  if (!v.embed) meta.push('새 창에서 열림');
-  const thumb = v.embed
-    ? '<span class="vplay"><span>▶</span></span>'
-    : '<span class="vplay" style="background:rgba(40,30,24,.30)"><span class="ext">↗</span></span>';
-  return '<div class="vrow" role="button" tabindex="0" data-vid="' + esc(v.vid) + '" aria-label="' + esc(v.title) + '">' +
-    '<span class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="104" height="59">' +
-      (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '') + thumb + '</span>' +
+  const thumb = '<span class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="104" height="59">' +
+      (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '') +
+      (v.embed
+        ? '<span class="vplay"><span>▶</span></span>'
+        : '<span class="vplay" style="background:rgba(40,30,24,.34)"><span class="ext">↗</span></span>') +
+    '</span>';
+  const body = thumb +
     '<span class="vmeta"><span class="vt">' + esc(v.title) + '</span>' +
-      (meta.length ? '<span class="vs">' + esc(meta.join(' · ')) + '</span>' : '') + '</span>' +
-    '<button class="heart" data-fav="' + esc(v.vid) + '" aria-pressed="' + isFav + '" aria-label="즐겨찾기">' + (isFav ? '♥' : '♡') + '</button>' +
-  '</div>';
+      (meta.length ? '<span class="vs">' + esc(meta.join(' · ')) + '</span>' : '') + '</span>';
+  const heart = '<button class="heart" data-fav="' + esc(v.vid) + '" aria-pressed="' + isFav + '" aria-label="즐겨찾기">' + (isFav ? '♥' : '♡') + '</button>';
+  if (!v.embed) {
+    return '<div class="vrow"><a class="vlink" href="' + esc(watchOf(v)) + '" target="_blank" rel="noopener" aria-label="' + esc(v.title) + ' (새 창)">' +
+      body + '<span class="newtab">새 창</span></a>' + heart + '</div>';
+  }
+  return '<div class="vrow" role="button" tabindex="0" data-vid="' + esc(v.vid) + '" aria-label="' + esc(v.title) + '">' + body + heart + '</div>';
 }
 
 function cardHTML(s){
   if (!s.videos.length) {
-    return '<article class="card infocard">' +
+    let hi = '<article class="card infocard">' +
       '<div class="ctop"><span class="badge low">' + esc(s.stimLabel) + '</span>' +
         '<div class="ctitle"><h3>' + esc(s.name) + '</h3><p class="ko">' + esc(s.nameKr) + '</p></div></div>' +
       '<p class="why">' + esc(s.why) + '</p>' +
       (s.cautions ? '<p class="why" style="color:#8A6A50">⚠️ ' + esc(s.cautions) + '</p>' : '') +
-      '<div class="tags"><span class="tag warn">공식 영상 없음 · 카드 대신 안내</span></div>' +
-    '</article>';
+      '<div class="tags"><span class="tag warn">' + (s.external ? '홈페이지에서 바로 보기' : '공식 영상 없음 · 안내 카드') + '</span></div>';
+    if (s.external) {
+      hi += '<a class="biglink" style="margin-top:10px;box-shadow:none;background:#fff" href="' + esc(s.external) + '" target="_blank" rel="noopener">' +
+        '<span class="bi">↗</span><span><span class="bt">' + esc(s.name) + ' 열기</span><span class="bn">약관상 페이지 안에서 재생할 수 없어 새 창으로 열려요</span></span><span class="ba">새 창</span></a>';
+    }
+    return hi + '</article>';
   }
   const tags = [];
   if (s.age) tags.push('<span class="tag">' + esc(s.age) + '</span>');
@@ -514,7 +536,7 @@ function ortSection(){
   return '<section class="sec">' +
     '<div class="sechead"><span class="bar"></span><h2>ORT · 옥스포드 스토리텔러</h2><span class="cnt">' + DATA.ort.videos.length + '편</span></div>' +
     '<p class="secdesc">책을 읽어주는 성우 영상이에요. 페이지 안에서 바로 재생돼요. 책은 아래 <b>무료 eBook</b>에서 같은 레벨로 이어 보세요.</p>' +
-    '<div class="vlist">' + DATA.ort.videos.map(v => videoRow(v, { seriesName: 'ORT' })).join('') + '</div>' +
+    '<div class="vlist">' + DATA.ort.videos.map(v => videoRow(v)).join('') + '</div>' +
     '<a class="biglink" style="margin-top:10px" href="' + esc(DATA.ort.ebookUrl) + '" target="_blank" rel="noopener">' +
       '<span class="bi">📚</span><span><span class="bt">ORT 무료 eBook 라이브러리</span><span class="bn">무료 가입 후 이용 · PC·태블릿에서 열면 더 좋아요</span></span><span class="ba">새 창 ↗</span></a>' +
   '</section>';

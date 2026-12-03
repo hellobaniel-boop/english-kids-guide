@@ -37,6 +37,9 @@ def vid_of(v):
 
 def norm_video(v, series_name):
     vid = vid_of(v)
+    note = v.get("note", "")
+    if re.fullmatch(r"\d{1,2}/\d{1,2} 추가", note.strip()) or "채널 소개" in note:
+        note = ""
     return {
         "vid": vid,
         "title": v.get("title", "").strip(),
@@ -44,23 +47,36 @@ def norm_video(v, series_name):
         "views": format_views(v.get("views")),
         "embed": bool(v.get("embed", True)) and bool(vid),
         "seasonal": v.get("seasonal", ""),
-        "note": v.get("note", ""),
+        "note": note,
         "bedtime": bool(v.get("bedtime")),
         "url": v.get("url") or (f"https://www.youtube.com/watch?v={vid}" if vid else ""),
     }
 
+UNIT = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}
+
 def format_views(x):
+    """조회수를 한국 단위(억/만)로 통일. 입력은 2460000000 또는 '2.46B' 둘 다."""
     if x in (None, ""):
         return ""
-    s = str(x).strip()
-    if re.fullmatch(r"\d{5,}", s):
+    s = str(x).strip().replace(",", "")
+    m = re.fullmatch(r"([\d.]+)\s*([KMB])", s, re.I)
+    if m:
+        n = float(m.group(1)) * UNIT[m.group(2).upper()]
+    elif re.fullmatch(r"\d+", s):
         n = int(s)
-        if n >= 100_000_000:
-            return f"{n/100_000_000:.1f}".rstrip("0").rstrip(".") + "억"
-        if n >= 10_000:
-            return f"{round(n/10_000):,}만"
-        return f"{n:,}"
-    return s  # already 2.46B / 419M 등
+    else:
+        return s
+    if n >= 100_000_000:
+        v = n / 100_000_000
+        if v >= 100:
+            return f"{v:.0f}억"
+        if v >= 10:
+            return (f"{v:.1f}" if abs(v - round(v)) > 0.05 else f"{v:.0f}").rstrip("0").rstrip(".") + "억"
+        return f"{v:.1f}".rstrip("0").rstrip(".") + "억"
+    if n >= 10_000:
+        v = round(n / 10_000)
+        return f"{v:,}만"
+    return f"{int(round(n)):,}"
 
 def norm_series(s, tab):
     stim = s.get("stimulus") or ""
@@ -115,7 +131,7 @@ ort_payload = {
     "channelUrl": ort["channel"]["url"],
     "ebookUrl": ort["ebook_library"]["url"],
     "ebookNote": ort["ebook_library"]["note"],
-    "videos": [norm_video(v, "ORT") for v in ort["videos"] if v.get("vid")],
+    "videos": [norm_video(v, "ORT") for v in ort["videos"] if v.get("vid") and "채널 소개" not in v.get("note", "")],
 }
 
 cross = []

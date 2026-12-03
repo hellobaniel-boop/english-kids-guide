@@ -451,10 +451,11 @@ function favCountText(){ return favs.length ? ' ' + favs.length : ''; }
 function chipsHTML(tabId){
   const topics = topicList(tabId);
   let h = '<button class="chip fav" data-fav-filter="1" aria-pressed="' + favOnly + '">♥ 즐겨찾기<span class="n">' + favs.length + '</span></button>';
-  h += '<button class="chip" data-topic="all" aria-pressed="' + (!favOnly && topic === 'all') + '">전체 보기<span class="n">' + DATA.series.filter(s => s.tab === tabId).length + '</span></button>';
+  const vidsOf = (arr) => arr.reduce((a, s) => a + s.videos.length, 0);
+  h += '<button class="chip" data-topic="all" aria-pressed="' + (!favOnly && topic === 'all') + '">전체 보기<span class="n">' + vidsOf(DATA.series.filter(s => s.tab === tabId)) + '</span></button>';
   h += topics.map(t => {
-    const n = DATA.series.filter(s => s.tab === tabId && s.topic === t).length;
-    return '<button class="chip" data-topic="' + esc(t) + '" aria-pressed="' + (!favOnly && topic === t) + '">' + esc(t) + '<span class="n">' + n + '</span></button>';
+    const n = vidsOf(DATA.series.filter(s => s.tab === tabId && s.topic === t));
+    return '<button class="chip" data-topic="' + esc(t) + '" title="영상 ' + n + '편" aria-pressed="' + (!favOnly && topic === t) + '">' + esc(t) + '<span class="n">' + n + '</span></button>';
   }).join('');
   return h;
 }

@@ -1,5 +1,5 @@
 /* @twoai_mom 영어영상 가이드 — 가벼운 오프라인 껍데기 캐시 */
-const CACHE = 'ekg-v1';
+const CACHE = 'ekg-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

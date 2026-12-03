@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@twoai_mom × 자극 적은 유아 영어영상 가이드</title>
+<meta name="description" content="29개월 첫 영어노출부터 8살 스토리까지, 단계·주제별로 고른 유아 영어영상 90편. 유튜브 공식 채널 영상만 담았어요.">
+<meta name="theme-color" content="#FFFAF2">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="영어영상 가이드">
+<meta name="application-name" content="영어영상 가이드">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --cream:#FFFAF2; --cream2:#FDF3E5; --cream3:#F6E7D2;
+  --ink:#3F352C; --ink-soft:#7A6A5B; --ink-mute:#A08F7F;
+  --sage:#7E9B7C; --sage-deep:#4F6B4E; --sage-soft:#E6EEE1;
+  --wood:#B98B5E; --wood-deep:#8C6239; --wood-soft:#F3E3CE;
+  --butter:#F7E6B8; --butter-deep:#9C7420;
+  --heart:#D96A57; --heart-soft:#FBE3DC;
+  --line:rgba(63,53,44,.08);
+  --shadow:0 4px 16px rgba(150,115,85,.10);
+  --shadow-lg:0 12px 34px rgba(110,80,60,.20);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.6; letter-spacing:-.012em;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.wrap{max-width:480px; margin:0 auto; min-height:100vh; position:relative}
+/* ---------- hero ---------- */
+.hero{
+  padding:calc(24px + env(safe-area-inset-top)) 20px 16px;
+  background:
+    radial-gradient(120% 85% at 100% 0%, #FBE8C9 0%, rgba(251,232,201,0) 60%),
+    radial-gradient(110% 80% at 0% 8%, #E9F0E3 0%, rgba(233,240,227,0) 58%),
+    linear-gradient(180deg,#FFFCF6 0%, #FFFAF2 100%);
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  margin:0 0 9px; font-size:11.5px; font-weight:800; letter-spacing:.02em;
+  color:var(--wood-deep); display:flex; align-items:center; gap:6px;
+}
+.eyebrow .dot{width:4px;height:4px;border-radius:50%;background:var(--sage);display:inline-block}
+.hero h1{
+  margin:0; font-size:24px; line-height:1.34; font-weight:800; letter-spacing:-.035em;
+}
+.hero h1 b{color:var(--sage-deep); font-weight:800}
+.hero h1 .x{color:var(--ink-mute); font-weight:600; padding:0 3px; font-size:20px}
+.hero p.sub{margin:10px 0 0; font-size:13.2px; color:var(--ink-soft); line-height:1.65}
+.notice{
+  margin-top:15px; background:rgba(255,255,255,.86); border:1px solid var(--line); border-radius:16px;
+  padding:12px 13px; display:flex; gap:10px; align-items:flex-start; box-shadow:var(--shadow);
+}
+.notice .ico{font-size:18px; line-height:1.2; flex:none}
+.notice .txt{font-size:12.4px; line-height:1.6; color:var(--ink-soft)}
+.notice .txt b{color:var(--ink); font-weight:700}
+.notice .k{
+  display:inline-block; background:var(--cream2); border:1px solid rgba(63,53,44,.10);
+  border-radius:6px; padding:0 5px; font-weight:800; color:var(--ink); font-size:11.5px;
+}
+.stats{display:flex; gap:7px; margin-top:13px; flex-wrap:wrap}
+.stat{
+  background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:10px;
+  padding:5px 9px; font-size:11.5px; color:var(--ink-soft); font-weight:600;
+}
+.stat b{color:var(--sage-deep); font-weight:800}
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky; top:0; z-index:40;
+  display:flex; gap:5px; padding:9px 12px;
+  background:rgba(255,250,242,.94); backdrop-filter:saturate(160%) blur(12px);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.tab{
+  flex:1; appearance:none; border:1px solid transparent; background:transparent;
+  color:var(--ink-soft); font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.02em;
+  padding:7px 2px 6px; border-radius:14px; cursor:pointer; transition:.18s;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-height:52px;
+}
+.tab .em{font-size:16px; line-height:1.1}
+.tab[aria-selected="true"]{
+  background:#fff; color:var(--sage-deep); border-color:rgba(126,155,124,.30);
+  box-shadow:0 3px 12px rgba(110,140,105,.16);
+}
+.tab[aria-selected="true"] .em{transform:scale(1.06)}
+/* ---------- tab header / tools ---------- */
+.th{padding:16px 20px 0}
+.th h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.03em; display:flex; align-items:center; gap:7px}
+.th h2 .em{font-size:18px}
+.th h2 .num{color:var(--sage-deep)}
+.th p{margin:6px 0 0; font-size:12.6px; color:var(--ink-mute); line-height:1.6}
+.th .tip{
+  display:inline-flex; align-items:center; gap:5px; margin-top:9px; font-size:11.6px; font-weight:700;
+  color:var(--wood-deep); background:var(--wood-soft); border-radius:8px; padding:4px 9px;
+}
+.tools{padding:14px 0 0}
+.chips{
+  display:flex; gap:7px; overflow-x:auto; padding:2px 20px 6px; margin:0;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  appearance:none; font:inherit; font-size:12.3px; font-weight:700; color:var(--ink-soft);
+  background:#fff; border:1px solid rgba(63,53,44,.11); border-radius:999px;
+  padding:7px 12px; cursor:pointer; min-height:38px; flex:none;
+  display:inline-flex; align-items:center; gap:5px; transition:.15s; white-space:nowrap;
+}
+.chip .n{font-size:10.5px; font-weight:800; opacity:.6}
+.chip[aria-pressed="true"]{
+  background:var(--sage-deep); border-color:var(--sage-deep); color:#fff;
+  box-shadow:0 4px 12px rgba(79,107,78,.26);
+}
+.chip[aria-pressed="true"] .n{opacity:.8}
+.chip.fav{padding-left:11px}
+.chip.fav[aria-pressed="true"]{background:var(--heart); border-color:var(--heart); box-shadow:0 4px 12px rgba(217,106,87,.28)}
+.result-note{font-size:11.8px; color:var(--ink-mute); margin:2px 20px 12px; font-weight:600}
+/* ---------- card ---------- */
+.cards{padding:0 16px}
+.card{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:15px 14px 12px; margin-bottom:12px; box-shadow:var(--shadow);
+}
+.ctop{display:flex; align-items:flex-start; gap:9px; flex-wrap:wrap}
+.badge{
+  font-size:10.5px; font-weight:800; padding:4px 8px; border-radius:8px; flex:none; margin-top:2px;
+  letter-spacing:-.01em; white-space:nowrap;
+}
+.badge.low{background:var(--sage-soft); color:var(--sage-deep)}
+.badge.mid{background:var(--butter); color:var(--butter-deep)}
+.badge.fast{background:var(--heart-soft); color:#B14A38}
+.badge.midfast{background:linear-gradient(90deg,var(--butter) 0%,var(--heart-soft) 100%); color:#A75C2A}
+.badge.lowmid{background:linear-gradient(90deg,var(--sage-soft) 0%,var(--butter) 100%); color:#6F7A3C}
+.ctitle{flex:1; min-width:0}
+.ctitle h3{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.025em; line-height:1.3}
+.ctitle .ko{margin:1px 0 0; font-size:12.4px; color:var(--ink-soft); font-weight:600; line-height:1.4}
+.ctitle h3 + .ko:empty{display:none}
+.why{margin:9px 0 0; font-size:12.6px; line-height:1.65; color:#5C4B3E}
+.tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
+.tag{
+  font-size:10.8px; font-weight:700; color:var(--ink-mute); background:var(--cream2);
+  border-radius:7px; padding:3px 7px; line-height:1.5;
+}
+.tag.hi{background:var(--wood-soft); color:var(--wood-deep)}
+.tag.warn{background:var(--heart-soft); color:#B14A38}
+/* ---------- video rows ---------- */
+.vlist{margin-top:11px; display:flex; flex-direction:column; gap:7px}
+.vrow{
+  display:flex; align-items:center; gap:10px; background:var(--cream); border:1px solid var(--line);
+  border-radius:13px; padding:7px; cursor:pointer; min-height:64px; transition:.14s; position:relative;
+}
+.vrow:active{transform:scale(.99); background:var(--cream2)}
+.vthumb{
+  position:relative; width:104px; height:59px; flex:none; border-radius:9px; overflow:hidden;
+  background:linear-gradient(135deg,#F3E4D2,#E8D3BA);
+}
+.vthumb img{width:100%; height:100%; object-fit:cover; display:block}
+.vplay{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(40,30,24,.16);
+}
+.vplay span{
+  width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.94);
+  display:flex; align-items:center; justify-content:center; font-size:10px; color:#3F352C;
+  padding-left:2px; box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.vplay .ext{font-size:12px; padding:0}
+.vdur{
+  position:absolute; right:4px; bottom:4px; background:rgba(32,25,20,.84); color:#fff;
+  font-size:9.6px; font-weight:700; padding:1px 5px; border-radius:5px; letter-spacing:.02em;
+}
+.vmeta{min-width:0; flex:1}
+.vmeta .vt{
+  margin:0; font-size:12.9px; font-weight:700; line-height:1.38; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.vmeta .vs{margin:3px 0 0; font-size:10.6px; color:var(--ink-mute); font-weight:600; line-height:1.4}
+.vmeta .vs .seas{color:var(--wood-deep); font-weight:800}
+.heart{
+  flex:none; width:36px; height:36px; border-radius:50%; border:none; background:transparent;
+  color:#CBBBAA; font-size:17px; line-height:1; cursor:pointer; display:flex; align-items:center;
+  justify-content:center; transition:.15s;
+}
+.heart[aria-pressed="true"]{color:var(--heart); background:var(--heart-soft)}
+.heart:active{transform:scale(.9)}
+/* details */
+.cau{margin-top:9px; border-radius:11px; background:var(--cream2); overflow:hidden}
+.cau > summary{
+  list-style:none; cursor:pointer; padding:9px 11px; font-size:11.8px; font-weight:800; color:var(--wood-deep);
+  display:flex; align-items:center; gap:6px; min-height:42px;
+}
+.cau > summary::-webkit-details-marker{display:none}
+.cau > summary .arw{margin-left:auto; font-size:10px; transition:.2s}
+.cau[open] > summary .arw{transform:rotate(180deg)}
+.cau .cbody{padding:0 11px 10px; font-size:12.1px; line-height:1.65; color:#6A5748}
+.chan{
+  display:inline-flex; align-items:center; gap:5px; margin-top:9px; font-size:11.4px; font-weight:700;
+  color:var(--ink-mute); text-decoration:none; padding:4px 2px;
+}
+.chan:active{color:var(--sage-deep)}
+/* info-only card */
+.infocard{background:var(--cream2); border:1px dashed rgba(63,53,44,.16); box-shadow:none}
+.infocard .why{color:#6A5748}
+/* ---------- sections ---------- */
+.sec{padding:0 16px; margin-top:22px}
+.sechead{display:flex; align-items:center; gap:8px; margin:0 0 5px; padding:0 4px}
+.sechead .bar{width:4px; height:15px; border-radius:2px; background:var(--sage); flex:none}
+.sechead h2{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em}
+.sechead .cnt{font-size:10.8px; font-weight:800; color:var(--ink-soft); background:var(--cream2); border-radius:999px; padding:2px 8px}
+.sechead .clear{margin-left:auto; appearance:none; border:none; background:transparent; font:inherit; font-size:11.4px; font-weight:700; color:var(--ink-mute); cursor:pointer; padding:6px 4px}
+.secdesc{font-size:12px; color:var(--ink-mute); margin:0 4px 10px; line-height:1.6}
+.biglink{
+  display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line);
+  border-radius:14px; padding:13px; text-decoration:none; color:var(--ink); box-shadow:var(--shadow);
+  margin-bottom:8px; min-height:56px;
+}
+.biglink .bi{font-size:19px; flex:none}
+.biglink .bt{font-size:13px; font-weight:800; line-height:1.35}
+.biglink .bn{font-size:11.2px; color:var(--ink-mute); margin-top:2px; line-height:1.45; font-weight:600}
+.biglink .ba{margin-left:auto; font-size:11px; color:var(--sage-deep); font-weight:800; flex:none; white-space:nowrap}
+/* recent strip */
+.rstrip{display:flex; gap:9px; overflow-x:auto; padding:2px 16px 6px; margin:0 -16px; scrollbar-width:none}
+.rstrip::-webkit-scrollbar{display:none}
+.rcard{flex:none; width:126px; cursor:pointer}
+.rcard .rthumb{position:relative; width:126px; height:71px; border-radius:10px; overflow:hidden; background:#EADCC8}
+.rcard .rthumb img{width:100%; height:100%; object-fit:cover; display:block}
+.rcard .rt{font-size:11.2px; font-weight:700; line-height:1.35; margin:5px 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.rcard .rs{font-size:10px; color:var(--ink-mute); font-weight:600; margin:2px 0 0}
+/* empty */
+.empty{
+  margin:0 16px; text-align:center; padding:30px 18px; background:#fff; border:1px dashed rgba(63,53,44,.15);
+  border-radius:16px; color:var(--ink-soft); font-size:12.8px; line-height:1.7;
+}
+.empty .e1{font-size:25px; display:block; margin-bottom:7px}
+/* ---------- footer ---------- */
+.foot{
+  padding:24px 20px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+  margin-top:26px; background:linear-gradient(180deg,#FFFAF2,#FBF3E6);
+}
+.foot h2{font-size:13.5px; margin:0 0 9px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:6px}
+.legend{
+  background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.lrow{display:flex; gap:9px; align-items:flex-start; padding:6px 0}
+.lrow + .lrow{border-top:1px dashed rgba(63,53,44,.09)}
+.lrow .badge{margin-top:1px}
+.lrow .lt{font-size:11.8px; line-height:1.55; color:var(--ink-soft)}
+.lrow .lt b{color:var(--ink); font-weight:700}
+.foot p.note{margin:0 0 7px; font-size:11.3px; color:var(--ink-mute); line-height:1.7}
+.foot .brand{font-size:12.3px; font-weight:800; color:var(--ink-soft)}
+.foot a{color:var(--sage-deep); text-decoration:none; font-weight:700}
+/* ---------- sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:100; display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute; inset:0; background:rgba(42,32,24,.52); backdrop-filter:blur(2px); animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet-panel{
+  position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px;
+  background:var(--cream); border-radius:24px 24px 0 0; padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow-lg); animation:up .26s cubic-bezier(.22,.8,.3,1);
+  max-height:92vh; overflow-y:auto;
+}
+@keyframes up{from{transform:translate(-50%,16px); opacity:.6}to{transform:translate(-50%,0); opacity:1}}
+.grab{width:38px; height:4px; border-radius:2px; background:rgba(63,53,44,.16); margin:4px auto 12px}
+.shead{display:flex; align-items:flex-start; gap:8px; margin-bottom:11px}
+.shead .k{font-size:10.5px; font-weight:800; color:var(--wood-deep); letter-spacing:.02em; margin:0 0 3px}
+.shead h2{margin:0; font-size:15.5px; font-weight:800; line-height:1.4; letter-spacing:-.02em}
+.shead .m{margin:5px 0 0; font-size:11.4px; color:var(--ink-mute); font-weight:600}
+.shead .heart{margin-top:2px}
+.xbtn{
+  flex:none; width:34px; height:34px; border-radius:50%; border:none; background:#fff; color:var(--ink-soft);
+  font-size:14px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.10); display:flex; align-items:center; justify-content:center;
+}
+.player{position:relative; width:100%; aspect-ratio:16/9; background:#1b1712; border-radius:15px; overflow:hidden}
+.player iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.player .ph{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#F1E5D7; font-size:12px; gap:8px; text-align:center; padding:20px; line-height:1.65;
+}
+.player .ph .big{font-size:26px}
+.ytbtn{
+  display:flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:11px;
+  background:var(--sage-deep); color:#fff; text-decoration:none; font-size:13.6px; font-weight:800;
+  border-radius:13px; padding:13px; min-height:50px; box-shadow:0 5px 14px rgba(79,107,78,.24);
+}
+.ytbtn:active{transform:scale(.99)}
+.ytbtn .ar{font-size:12px; opacity:.85}
+.shint{font-size:11.3px; color:var(--ink-mute); line-height:1.65; margin:9px 2px 0}
+.sextra{margin-top:11px; font-size:12px; color:var(--ink-soft); background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; line-height:1.65}
+.sextra b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow"><span class="dot"></span>@twoai_mom <span class="x">×</span> 12월 히든카드</p>
+    <h1>자극 적은 <b>유아 영어영상</b><br>단계별로 골라 담았어요</h1>
+    <p class="sub">29개월 첫 노출부터 8살 스토리까지.<br>유튜브 <b>공식 채널</b> 영상만 확인해서 담았어요 🤍</p>
+
+    <div class="notice">
+      <span class="ico">📱</span>
+      <div class="txt">
+        <b>인스타그램 안에서 열렸다면</b> 우측 상단 <span class="k">⋯</span> → <b>외부 브라우저로 열기</b>를 눌러 주세요. 유튜브가 그때부터 재생돼요.
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="단계 탭" id="tabs"></nav>
+  <main id="main"></main>
+
+  <footer class="foot">
+    <h2>🌿 왜 이렇게 골랐나요</h2>
+    <div class="legend">
+      <div class="lrow"><span class="badge low">🟢 저자극</span><span class="lt"><b>화면이 천천히 넘어가요.</b> 컷이 4초 이상 머물고 배경 여백이 많아요.</span></div>
+      <div class="lrow"><span class="badge mid">🟡 보통</span><span class="lt"><b>이야기가 있어요.</b> 컷 2~4초, 색은 선명하지만 과하지 않아요.</span></div>
+      <div class="lrow"><span class="badge fast">🔴 자극 높음</span><span class="lt"><b>재밌지만 금방 들떠요.</b> 컷 1~2초, 카메라 무빙·효과음이 많아요.</span></div>
+    </div>
+    <p class="note">영상은 모두 각 시리즈의 <b>공식 유튜브 채널</b>에서 무료로 공개된 것이고, 이 페이지는 링크와 안내만 담았어요. 재생이 안 되는 영상(임베드 차단)은 카드에 <b>새 창</b>으로 표시했어요.</p>
+    <p class="note">아이와 볼 때는 하루 10~15분, 화면과 40cm 이상 거리를 지켜 주세요. 잘 때는 불을 끄고 소리만 들려주세요.</p>
+    <p class="note">홈 화면에 추가해 두면 인스타를 거치지 않고 바로 열 수 있어요 (아이폰: 공유 → 홈 화면에 추가 / 안드로이드: ⋮ → 앱 설치).</p>
+    <p class="brand" style="margin-top:10px">@twoai_mom × 자극 적은 유아 영어영상 가이드</p>
+    <p class="note" style="margin-top:4px">영상·임베드 확인 <span id="checkedAt"></span> · 즐겨찾기와 최근 본 영상은 이 기기에만 저장돼요.</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="bd" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div class="shead">
+      <div style="min-width:0;flex:1">
+        <p class="k" id="sheetKicker">영상</p>
+        <h2 id="sheetTitle">—</h2>
+        <p class="m" id="sheetMeta"></p>
+      </div>
+      <button class="heart" id="sheetFav" aria-label="즐겨찾기" aria-pressed="false">♡</button>
+      <button class="xbtn" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="player" id="player"><div class="ph">영상을 불러오는 중…</div></div>
+    <a class="ytbtn" id="sheetOpen" target="_blank" rel="noopener">▶ 유튜브 앱에서 바로 열기 <span class="ar">↗</span></a>
+    <p class="shint" id="sheetHint">플레이어가 검게만 나오거나 재생이 안 되면 위 버튼을 눌러 주세요. 인스타 안에서 열었다면 <b>⋯ → 외부 브라우저로 열기</b>가 가장 확실해요.</p>
+    <div class="sextra" id="sheetExtra" hidden></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"tabs":[{"id":"stage1","label":"1단계","emoji":"🌱","desc":"첫 영어노출 · 24~36개월부터. 노래 3개 + 사람 1개면 충분해요.","note":"하루 한 편, 2분이면 끄기 좋아요."},{"id":"stage2","label":"2단계","emoji":"🏡","desc":"저자극·일상 회화 · 3~6세. 짧은 문장과 생활 장면으로 이어져요.","note":"한 편 5~11분짜리부터 골라 보세요."},{"id":"stage3","label":"3단계","emoji":"🌳","desc":"확장·스토리 · 5세부터, 8살 첫째까지. 파닉스·수·과학·리더스.","note":"첫째와 함께 보는 칸이에요."},{"id":"bedtime","label":"베드타임","emoji":"🌙","desc":"잘 때 트는 카드. 7분 안에 끝나고, 노래·효과음이 앞서지 않아요.","note":"양치 → 7분 한 편 → 불 끄기."}],"series":[{"id":1,"tab":"stage1","name":"Super Simple Songs","nameKr":"","topic":"🎵 동요·율동","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"12m~5y","why":"화면 전환 느림·여백 많음. 마더구스·생활표현 노래. 국내 '영어동요 교과서'","cautions":"","usage":"","note":"","channel":{"name":"@SuperSimpleSongs","url":"https://www.youtube.com/@SuperSimpleSongs","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"yCjJyiqpAuU","title":"Twinkle Twinkle Little Star","dur":"2:34","views":"2.46B","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=yCjJyiqpAuU"},{"vid":"fPMjnlTEZwU","title":"Walking Walking (feat. Noodle & Pals)","dur":"1:52","views":"419M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=fPMjnlTEZwU"},{"vid":"PIWYVP6hBEM","title":"Scrubbity Rubbity Doo","dur":"2:08","views":"3.9M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=PIWYVP6hBEM"},{"vid":"-3AsLwDYFKs","title":"Top 20 Kids Christmas Songs","dur":"51:21","views":"391K","embed":true,"seasonal":"12월","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=-3AsLwDYFKs"}],"_durs":["2:34","1:52","2:08","51:21"]},{"id":2,"tab":"stage1","name":"Noodle & Pals","nameKr":"","topic":"🎵 동요·율동","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"12m~4y","why":"캐릭터 단순·배경 거의 비어 있음. 슈심송보다 더 순한 버전","cautions":"","usage":"","note":"","channel":{"name":"@NoodleAndPals","url":"https://www.youtube.com/@NoodleAndPals","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"ciE3JOaiU_k","title":"Line Up","dur":"2:08","views":"23.6M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=ciE3JOaiU_k"},{"vid":"34P24YLCRhM","title":"Are You Hungry? Part 2","dur":"2:01","views":"17.2M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=34P24YLCRhM"},{"vid":"BTlmy8LZO_8","title":"10 Apples On My Head","dur":"5:26","views":"14.3M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=BTlmy8LZO_8"}],"_durs":["2:08","2:01","5:26"]},{"id":3,"tab":"stage1","name":"Ms Rachel","nameKr":"","topic":"🗣️ 말트기·입모양","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"12m~4y","why":"실사 선생님, 입모양 크게·천천히, 질문 후 기다려주기. 말 트이기","cautions":"","usage":"1단계 유지 · 긴 영상(30분+) 틀어두기","note":"","channel":{"name":"@msrachel","url":"https://www.youtube.com/@msrachel","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"zwL2o4jZxbc","title":"Baby's First Words","dur":"30:03","views":"457M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=zwL2o4jZxbc"},{"vid":"hTqtGJwsJVE","title":"Baby Learning With Ms Rachel - First Words","dur":"1:00:21","views":"2.4B","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=hTqtGJwsJVE"},{"vid":"bOiYN7iU-W8","title":"Wheels On The Bus + More","dur":"1:00:20","views":"629M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=bOiYN7iU-W8"}],"_durs":["30:03","1:00:21","1:00:20"]},{"id":4,"tab":"stage1","name":"Gracie's Corner","nameKr":"","topic":"🎵 동요·율동","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"2~6y","why":"영어권 코코멜론 대안. 리듬·또렷한 발음. 국내 언급은 적음","cautions":"","usage":"","note":"","channel":{"name":"@GraciesCorner","url":"https://www.youtube.com/@GraciesCorner","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"ptk68qC1woI","title":"Phonics Song | Letter Sounds","dur":"5:05","views":"281M","embed":false,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=ptk68qC1woI"},{"vid":"Qo-rVRdDGIA","title":"Wheels on the Bus","dur":"5:41","views":"170M","embed":false,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Qo-rVRdDGIA"},{"vid":"Nggz-1CEWfg","title":"ABC Song","dur":"4:37","views":"88M","embed":false,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Nggz-1CEWfg"}],"_durs":["5:05","5:41","4:37"]},{"id":5,"tab":"stage1","name":"Cocomelon","nameKr":"","topic":"🎵 동요·율동","stim":"fast","stimLabel":"🔴 자극 높음","stimHint":"재밌지만 금방 들떠요","age":"2~4y (제한적)","why":"인기 1위지만 2~3초 컷 전환·카메라 무빙. 첫 노출 비추천, 비교/경고 카드용","cautions":"","usage":"","note":"","channel":{"name":"@CoComelon","url":"https://www.youtube.com/@CoComelon","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"e_04ZrNroTo","title":"Wheels on the Bus","dur":"3:49","views":"9.8B","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=e_04ZrNroTo"},{"vid":"WRVsOCh907o","title":"Bath Song","dur":"2:53","views":"7.7B","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=WRVsOCh907o"}],"_durs":["3:49","2:53"]},{"id":6,"tab":"stage1","name":"Pinkfong (Baby Shark)","nameKr":"","topic":"🎵 동요·율동","stim":"midfast","stimLabel":"🟡~🔴 보통~높음","stimHint":"템포가 빨라요","age":"12m~5y","why":"한 편 1~2분, 후렴 반복. 국내 노출량 1위, 색·컷은 센 편","cautions":"","usage":"","note":"","channel":{"name":"@Pinkfong","url":"https://www.youtube.com/@Pinkfong","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"XqZsoesa55w","title":"Baby Shark Dance","dur":"2:17","views":"17.6B","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=XqZsoesa55w"},{"vid":"KFKGPOMusZk","title":"Shark ABC","dur":"0:51","views":"203M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=KFKGPOMusZk"},{"vid":"gX2gOpgoTgw","title":"Baby Shark | Sing and Dance","dur":"2:18","views":"415M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=gX2gOpgoTgw"}],"_durs":["2:17","0:51","2:18"]},{"id":7,"tab":"stage1","name":"Bebefinn","nameKr":"","topic":"🎵 동요·율동","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"12m~5y","why":"한국 제작 + 영문판 기본 제작(입모양 영어 기준). 생활습관 노래","cautions":"","usage":"","note":"","channel":{"name":"@Bebefinn","url":"https://www.youtube.com/@Bebefinn","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"kuDzMR6k4R4","title":"Good Morning Bebefinn! (EP14)","dur":"3:25","views":"775M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=kuDzMR6k4R4"},{"vid":"qxDuLdfGfW4","title":"Baby Shark and Bebefinn (EP01)","dur":"3:12","views":"624M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=qxDuLdfGfW4"},{"vid":"PXnBg5pMVWc","title":"Learn ABCs, Numbers & Colors (Alphabet Bus)","dur":"1:38:36","views":"4.3M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=PXnBg5pMVWc"}],"_durs":["3:25","3:12","1:38:36"]},{"id":22,"tab":"stage1","name":"Tumble Leaf","nameKr":"덤블리프","topic":"🐢 저자극 스토리","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"3~6y","why":"아마존 프라임 오리지널 스톱모션. 물건 하나로 탐구가 시작되는 구조, 컷 4초 이상·배경음악 거의 없음. 이번 추가분 중 가장 저자극","cautions":"동요가 없음(노래 기대하면 반응 약함). 공식 채널이 2023년 개설이라 조회수는 낮음. 프라임비디오에 한국어 더빙판(텀블 리프)","usage":"","note":"","channel":{"name":"@Tumbleleaf","url":"https://www.youtube.com/@Tumbleleaf","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"XmwbhxCcG5g","title":"WAGONS AWAY! (Full Episode)","dur":"21:51","views":"61만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=XmwbhxCcG5g"},{"vid":"3lilmJMqmHU","title":"ADVENTURES IN BARNACLE BABYSITTING","dur":"19:45","views":"25만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=3lilmJMqmHU"},{"vid":"fAgpQYtlTw4","title":"SUBMARINE ADVENTURE","dur":"7:17","views":"3만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=fAgpQYtlTw4"},{"vid":"71HlVYcnJwg","title":"Christmas in Tumble Leaf (Full Album)","dur":"18:57","views":"1598","embed":true,"seasonal":"12월","note":"노래만","bedtime":false,"url":"https://www.youtube.com/watch?v=71HlVYcnJwg"}],"_durs":["21:51","19:45","7:17","18:57"]},{"id":23,"tab":"stage1","name":"Hey Duggee","nameKr":"헤이더기","topic":"🐢 저자극 스토리","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"2~5y","why":"BBC CBeebies. 활동 뱃지 하나 = 한 편(7분). 해설자가 상황을 다 설명. 국내 쿠팡플레이 영국편·CBeebies 육아 글 단골","cautions":"스틱송 중독 주의 — 5분 루프보다 CBeebies 1:30 원곡(K05N2jqFHc8) 권장","usage":"","note":"","channel":{"name":"@HeyDuggeeOfficial","url":"https://www.youtube.com/@HeyDuggeeOfficial","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"Mfd8EcI5Dsw","title":"The Key Badge (Full Episode)","dur":"7:00","views":"1,039만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Mfd8EcI5Dsw"},{"vid":"dqnRwxH8Yio","title":"The Future Badge (Full Episode)","dur":"7:00","views":"389만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=dqnRwxH8Yio"},{"vid":"6Xz2QpOFjio","title":"The Stick Song | 5 MINUTE LOOP","dur":"5:35","views":"1,471만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=6Xz2QpOFjio"},{"vid":"K05N2jqFHc8","title":"Stick Song (CBeebies, 1:30 원곡)","dur":"1:30","views":"2,065만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=K05N2jqFHc8"},{"vid":"lj7bJa17nyI","title":"It's Time To Get Ready For Christmas! (20+ Minutes)","dur":"27:07","views":"5만","embed":true,"seasonal":"12월","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=lj7bJa17nyI"}],"_durs":["7:00","7:00","5:35","1:30","27:07"]},{"id":8,"tab":"stage2","name":"Caillou","nameKr":"","topic":"🏡 일상·가족","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"3~6y","why":"생활영어 대본, 4살 일상. 5분 클래식부터","cautions":"","usage":"","note":"","channel":{"name":"@caillou","url":"https://www.youtube.com/@caillou","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"ItRset_OVfc","title":"Caillou Makes Cookies (S01E01)","dur":"5:03","views":"","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=ItRset_OVfc"},{"vid":"PO1vOxv82_M","title":"Caillou Hates Vegetables (S01E03)","dur":"5:03","views":"","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=PO1vOxv82_M"},{"vid":"NS-GlR6xE0o","title":"Caillou in the Bathtub (S01E14)","dur":"5:03","views":"","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=NS-GlR6xE0o"}],"_durs":["5:03","5:03","5:03"]},{"id":9,"tab":"stage2","name":"Maisy Mouse","nameKr":"","topic":"🏡 일상·가족","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"24m~5y","why":"나레이션 구조, 화면 가장 느림. 메이지→맥스앤루비→페파 로드맵 1번","cautions":"","usage":"","note":"","channel":{"name":"@MaisyMouse","url":"https://www.youtube.com/@MaisyMouse","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"SuL7ksZ3YZI","title":"Shopping","dur":"20:16","views":"2.36M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=SuL7ksZ3YZI"},{"vid":"jAieOnVLIk8","title":"Train","dur":"20:16","views":"1.5M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=jAieOnVLIk8"},{"vid":"Wg6gxPsBcN4","title":"Maisy makes a Christmas Tree","dur":"30:12","views":"881K","embed":true,"seasonal":"12월","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Wg6gxPsBcN4"}],"_durs":["20:16","20:16","30:12"]},{"id":10,"tab":"stage2","name":"Peppa Pig","nameKr":"","topic":"✨ 상상·동화","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"3~6y","why":"짧은 문장·일상 상황·또렷한 영국식. 기초 뗀 뒤","cautions":"","usage":"","note":"","channel":{"name":"@PeppaPigOfficial","url":"https://www.youtube.com/@PeppaPigOfficial","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"hWdLhB2okqA","title":"Swimming with Peppa and George (Minisode)","dur":"5:13","views":"352M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=hWdLhB2okqA"},{"vid":"f4CBkJxHt5M","title":"Peppa's Muddle Puddle Jump","dur":"1:04:00","views":"70M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=f4CBkJxHt5M"},{"vid":"9qShcQMq1cA","title":"The LONGEST Water Slide EVER","dur":"2:01:20","views":"81M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=9qShcQMq1cA"}],"_durs":["5:13","1:04:00","2:01:20"]},{"id":11,"tab":"stage2","name":"Pocoyo English","nameKr":"","topic":"💛 감정·사회성","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"24m~4y","why":"하얀 배경·대사 적음·6분","cautions":"","usage":"","note":"","channel":{"name":"@PocoyoEnglish","url":"https://www.youtube.com/@PocoyoEnglish","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"pYCZ6XJ_7RA","title":"The Key to it All (S01E13)","dur":"7:14","views":"201M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=pYCZ6XJ_7RA"},{"vid":"QUt4TosgRNs","title":"The Master Key (126 min)","dur":"2:06:24","views":"64M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=QUt4TosgRNs"},{"vid":"wMrXua1b92w","title":"Session 21 Ep.29-32","dur":"25:28","views":"38M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=wMrXua1b92w"}],"_durs":["7:14","2:06:24","25:28"]},{"id":12,"tab":"stage2","name":"Daniel Tiger's Neighborhood","nameKr":"","topic":"💛 감정·사회성","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"2~5y","why":"감정 조절을 노래로. 말 속도 느림","cautions":"","usage":"","note":"","channel":{"name":"@PBSKIDS","url":"https://www.youtube.com/@PBSKIDS","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"923WfmDgQMc","title":"Daniel Gets Mad / Katerina (Full Episode)","dur":"26:34","views":"56M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=923WfmDgQMc"},{"vid":"yv4jjiEvHy4","title":"The Smushed Cake","dur":"2:57","views":"74M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=yv4jjiEvHy4"},{"vid":"tEypinvApHo","title":"Theme Song","dur":"0:56","views":"29M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=tEypinvApHo"}],"_durs":["26:34","2:57","0:56"]},{"id":13,"tab":"stage2","name":"Bluey","nameKr":"","topic":"🏡 일상·가족","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"4~9y","why":"가족 상상놀이, 어휘 풍부. 페파 다음 브릿지 필요","cautions":"","usage":"","note":"","channel":{"name":"@blueyofficialchannel","url":"https://www.youtube.com/@blueyofficialchannel","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"cBti7aQBMk4","title":"Bluey's Sunny Adventure","dur":"25:59","views":"27.8M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=cBti7aQBMk4"},{"vid":"aP-qKaig84M","title":"Bluey FULL Episodes Seasons 1-3","dur":"1:55:39","views":"184M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=aP-qKaig84M"},{"vid":"AMppfY8aF6M","title":"Bluey Seasons 1,2,3 FULL EPISODES","dur":"1:49:20","views":"154M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=AMppfY8aF6M"},{"vid":"bshREZx6vdY","title":"Season 1 Full Episodes","dur":"38:36","views":"4,992만","embed":true,"seasonal":"","note":"11/30 추가","bedtime":false,"url":"https://www.youtube.com/watch?v=bshREZx6vdY"}],"_durs":["25:59","1:55:39","1:49:20","38:36"]},{"id":14,"tab":"stage2","name":"Pororo English","nameKr":"","topic":"💛 감정·사회성","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"24m~6y","why":"한국 아이 익숙 캐릭터의 영어판. 거부감 낮추는 브릿지","cautions":"","usage":"","note":"","channel":{"name":"@PororoEnglish","url":"https://www.youtube.com/@PororoEnglish","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"RQmea6hpYTw","title":"Banana Cha Cha","dur":"2:36","views":"104M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=RQmea6hpYTw"},{"vid":"8QlsGwTI3F4","title":"I Love Bread So Much (S7 EP13)","dur":"33:08","views":"16.9M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=8QlsGwTI3F4"},{"vid":"8g8GDLkdUeY","title":"Happy Trip with Friends (Ep4)","dur":"38:55","views":"16M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=8g8GDLkdUeY"}],"_durs":["2:36","33:08","38:55"]},{"id":24,"tab":"stage2","name":"Charley and Mimmo","nameKr":"찰리앤미모(찰리와 미모)","topic":"","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"3~6y","why":"1999~2002 캐나다·프랑스 합작, 65편, 한 편 4~5분. 정적이고 생활습관 중심. 넷플릭스 \"찰리네 유치원(Charley Goes to School)\" / EBS / DVD(키드코리아)","cautions":"공식 영어 유튜브 없음 — 확인된 것은 프랑스어 공식 @tchoupi와 팬 아카이브 @charleymimmoarchive뿐. 카드 대신 안내 문구","usage":"","note":"","channel":{"name":"","url":"","alt":""},"external":"","embedAllowed":true,"videos":[],"_durs":[]},{"id":26,"tab":"stage2","name":"Ben and Holly's Little Kingdom","nameKr":"리틀킹덤(밴 앤 홀리)","topic":"✨ 상상·동화","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"3~6y","why":"페파피그와 같은 제작진·화풍. 파스텔 색, 또렷한 영국식, 한 편 11분. 국내 \"밴 앤 홀리\" 순한 영어영상 목록 단골","cautions":"두 공식 채널 모두 4시간 컴필레이션을 대량 업로드 — 카드에는 11분 단품만 링크","usage":"","note":"","channel":{"name":"@BenAndHollyOfficial","url":"https://www.youtube.com/@BenAndHollyOfficial","alt":"https://www.youtube.com/@BenAndHollysLittleKingdom"},"external":"","embedAllowed":true,"videos":[{"vid":"bCjljTz_MYI","title":"Gaston is Lost","dur":"11:12","views":"1,121만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=bCjljTz_MYI"},{"vid":"2FOLrtLoqJk","title":"Gaston's Babies","dur":"20:12","views":"3,671만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=2FOLrtLoqJk"},{"vid":"eTGw-BT2zw4","title":"Gaston For Dinner?","dur":"20:03","views":"1,619만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=eTGw-BT2zw4"},{"vid":"H80jGZhYTEI","title":"Christmas Chaos in the Little Kingdom!","dur":"2:00:25","views":"25만","embed":true,"seasonal":"12월","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=H80jGZhYTEI"}],"_durs":["11:12","20:12","20:03","2:00:25"]},{"id":29,"tab":"stage2","name":"Max & Ruby","nameKr":"맥스앤루비","topic":"🏡 일상·가족","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"2~5y","why":"국내 로드맵 글 \"메이지 → 맥스앤루비 → 페파\" 2번, AR 1.5~2.5. 3살 맥스가 한 단어만 반복하는 구조라 첫 문장 익히기 좋음","cautions":"공식 채널이 11년째 휴면(새 영상 없음, 옛 화질). 2026-12 기준 있는 13편만 사용","usage":"","note":"","channel":{"name":"@OfficialMaxRuby","url":"https://www.youtube.com/@OfficialMaxRuby","alt":"https://www.youtube.com/@TreehouseDirect"},"external":"","embedAllowed":true,"videos":[{"vid":"sYYCyuvhIBU","title":"Ruby's Bedtime Story / Ruby's Amazing Maze / Max's Nightlight","dur":"23:36","views":"97만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=sYYCyuvhIBU"},{"vid":"q8xony0ihf4","title":"Max's Sandwich / Max's Ice Cream Cone / Ruby's Art Stand","dur":"22:48","views":"335만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=q8xony0ihf4"},{"vid":"4OoJ6xK6DOo","title":"Max's Bedtime (Ep.1C, Treehouse Direct)","dur":"8:52","views":"158만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=4OoJ6xK6DOo"}],"_durs":["23:36","22:48","8:52"]},{"id":32,"tab":"stage2","name":"Charlie and Lola","nameKr":"찰리와 롤라","topic":"🏡 일상·가족","stim":"lowmid","stimLabel":"🟢~🟡 저자극~보통","stimHint":"잔잔한 편이에요","age":"4~7y","why":"\"찰리앤미모\"와 헷갈리기 쉬운 다른 작품(영국, 12분). 콜라주 그림체, 느린 대사. 쿠팡플레이에 영/한 오디오+한국어 자막","cautions":"유정 님이 원한 게 이쪽이었다면 카드로 바로 사용 가능","usage":"","note":"","channel":{"name":"@CharlieAndLolaOfficial","url":"https://www.youtube.com/@CharlieAndLolaOfficial","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"xmof9UNPOOw","title":"The Most Wonderfullest Picnic (S1 EP12)","dur":"11:31","views":"174만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=xmof9UNPOOw"},{"vid":"W2kguLa4pws","title":"Boo! Scary Bedtime Stories (S1 Clip)","dur":"3:03","views":"2만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=W2kguLa4pws"}],"_durs":["11:31","3:03"]},{"id":15,"tab":"stage3","name":"Alphablocks","nameKr":"","topic":"🔤 알파벳·파닉스","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"5~7y","why":"음가 중심 파닉스, 한 편 3~5분. 알파벳 아는 아이부터","cautions":"","usage":"","note":"","channel":{"name":"@officialalphablocks","url":"https://www.youtube.com/@officialalphablocks","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"xg4_gWt8N_Q","title":"The Alphabet From A to Z","dur":"2:35","views":"84M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=xg4_gWt8N_Q"},{"vid":"VxBEmaaSh1c","title":"One Syllable Words","dur":"23:07","views":"59M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=VxBEmaaSh1c"},{"vid":"s7LjGDcXqcs","title":"Awesome Alphabet","dur":"50:35","views":"52M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=s7LjGDcXqcs"}],"_durs":["2:35","23:07","50:35"]},{"id":16,"tab":"stage3","name":"Numberblocks","nameKr":"","topic":"🔢 숫자·수학","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"4~7y","why":"수 개념 시각화. 한국어판 117편 별도","cautions":"","usage":"","note":"","channel":{"name":"@Numberblocks","url":"https://www.youtube.com/@Numberblocks","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"b8qe06QXi1Q","title":"The Team Factor (S5 E13)","dur":"4:35","views":"80M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=b8qe06QXi1Q"},{"vid":"SVWo8e0E0ks","title":"The Treasure of Hexagon Island","dur":"19:54","views":"20M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=SVWo8e0E0ks"},{"vid":"kCcIHztzTPU","title":"Back to School Counting Fun 1-10","dur":"0:31","views":"1.87B","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=kCcIHztzTPU"}],"_durs":["4:35","19:54","0:31"]},{"id":17,"tab":"stage3","name":"StoryBots","nameKr":"","topic":"🔬 과학·호기심","stim":"fast","stimLabel":"🔴 자극 높음","stimHint":"재밌지만 금방 들떠요","age":"3~8y","why":"왜? 질문을 노래로. 독립 채널(@StoryBotsOfficial)은 영상 0개 → Netflix Jr.로","cautions":"","usage":"","note":"","channel":{"name":"@NetflixJr","url":"https://www.youtube.com/@NetflixJr","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"Vb2ZXRh74WU","title":"Outer Space","dur":"15:12","views":"197M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Vb2ZXRh74WU"},{"vid":"4KKEkVrvYVY","title":"Learn The Alphabet from A to Z","dur":"28:35","views":"56M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=4KKEkVrvYVY"},{"vid":"ZHAqT4hXnMw","title":"We are the Planets","dur":"1:59","views":"76M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=ZHAqT4hXnMw"}],"_durs":["15:12","28:35","1:59"]},{"id":18,"tab":"stage3","name":"Little Fox","nameKr":"","topic":"📖 스토리·ORT","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"4~10y","why":"1~9단계 리더스. 유튜브는 파닉스·짧은 동화 무료","cautions":"","usage":"","note":"","channel":{"name":"@LittleFoxKids","url":"https://www.youtube.com/@LittleFoxKids","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"Asq3maldhwc","title":"Letter A to Z | Phonics for Kindergarten","dur":"38:26","views":"11M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Asq3maldhwc"},{"vid":"4heO0ohmKjs","title":"Letter Aa | New Phonics Songs","dur":"1:26","views":"3.5M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=4heO0ohmKjs"},{"vid":"5PU0VLr51q4","title":"The Finger Family","dur":"2:31","views":"3.2M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=5PU0VLr51q4"}],"_durs":["38:26","1:26","2:31"]},{"id":19,"tab":"stage3","name":"ABCmouse","nameKr":"","topic":"🔤 알파벳·파닉스","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"3~7y","why":"한 곡 = 한 개념(색·동전·알파벳)","cautions":"","usage":"","note":"","channel":{"name":"@ABCmouse","url":"https://www.youtube.com/@ABCmouse","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"fAGpIE-5G38","title":"The Colors Song","dur":"2:09","views":"65M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=fAGpIE-5G38"},{"vid":"aajLkveG750","title":"Coins!","dur":"3:06","views":"65M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=aajLkveG750"},{"vid":"beT_KcblaBI","title":"The Letter A Song","dur":"2:03","views":"47M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=beT_KcblaBI"}],"_durs":["2:09","3:06","2:03"]},{"id":20,"tab":"stage3","name":"SciShow Kids","nameKr":"","topic":"🔬 과학·호기심","stim":"midfast","stimLabel":"🟡~🔴 보통~높음","stimHint":"템포가 빨라요","age":"5~9y","why":"과학 질문 해결형. 초등 칸 전용","cautions":"","usage":"","note":"","channel":{"name":"@SciShowKids","url":"https://www.youtube.com/@SciShowKids","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"oXwoy-Ce1ZE","title":"What Happened to the Dinosaurs?","dur":"4:39","views":"2.2M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=oXwoy-Ce1ZE"},{"vid":"K7Oq9_DU1Mc","title":"All About Volcanoes","dur":"3:05","views":"2.0M","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=K7Oq9_DU1Mc"}],"_durs":["4:39","3:05"]},{"id":28,"tab":"stage3","name":"Gabby's Dollhouse","nameKr":"개비하우스(개비의 돌하우스)","topic":"📖 스토리·ORT","stim":"fast","stimLabel":"🔴 자극 높음","stimHint":"재밌지만 금방 들떠요","age":"3~6y","why":"드림웍스·넷플릭스. 짧은 문장 반복이 많고 고양이·인형 놀이. 국내 넷플릭스 육아 글 단골, 레고 세트로도 익숙","cautions":"이번 추가분 중 자극 최고. 29개월 첫 화면에는 비권장 — 첫째(8세)와 함께 보는 주말 보너스 카드로. 넷플릭스 \"개비의 돌하우스\" / 레고 \"개비의 매직 하우스\"","usage":"주말·첫째용","note":"","channel":{"name":"@GabbysDollhouse","url":"https://www.youtube.com/@GabbysDollhouse","alt":"https://www.youtube.com/@NetflixJr"},"external":"","embedAllowed":true,"videos":[{"vid":"HxkAWxAn76M","title":"Gabby Takes Care of the Baby Kitties (Full Episode)","dur":"23:07","views":"6,328만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=HxkAWxAn76M"},{"vid":"c9O-XxZG65E","title":"Gabby's SISTER Visits the Dollhouse","dur":"23:10","views":"1,065만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=c9O-XxZG65E"},{"vid":"Fwr0tFVExdc","title":"Mermaid Magic SUPER Episode (Netflix Jr.)","dur":"45:20","views":"5,091만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Fwr0tFVExdc"}],"_durs":["23:07","23:10","45:20"]},{"id":30,"tab":"stage3","name":"Simon","nameKr":"까까똥꼬 시몬(Simon Super Rabbit)","topic":"📖 스토리·ORT","stim":"mid","stimLabel":"🟡 보통","stimHint":"이야기가 있어요","age":"3~6y","why":"원작자 스테파니 블레이크 책 기반 공식. EBS 방영작 \"시몽\", 국내 DVD \"까까똥꼬 시몽\". 한 편 5분, 문장 매우 짧고 의성어·의태어 풍부","cautions":"한국어 공식 채널이 따로 있어 유튜브 검색 시 한국어판이 먼저 노출 — 영어판은 [English] 채널","usage":"","note":"","channel":{"name":"@SimonSuperRabbit","url":"https://www.youtube.com/@SimonSuperRabbit","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"IQ2MBv0JbiM","title":"Not the dentist (S1 Full Episode)","dur":"4:59","views":"1,213만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=IQ2MBv0JbiM"},{"vid":"Nu4Hpdv2gJE","title":"Friends at last (S1 Full Episode)","dur":"4:59","views":"119만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Nu4Hpdv2gJE"},{"vid":"HGguBUbRaAY","title":"The power failure (30min compilation)","dur":"26:33","views":"551만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=HGguBUbRaAY"}],"_durs":["4:59","4:59","26:33"]},{"id":31,"tab":"bedtime","name":"Sarah & Duck","nameKr":"사라앤덕","topic":"😴 잔잔한 영상","stim":"low","stimLabel":"🟢 저자극","stimHint":"화면이 천천히 넘어가요","age":"2~5y","why":"BBC CBeebies. 7세 사라와 오리, 한 편 7분. 나레이터가 낮은 목소리로 설명, 민트·라일락 파스텔, 배경음 거의 없음. 해외 저자극 리스트의 \"wind-down show\"","cautions":"무섭거나 들뜨는 장면이 거의 없어 베드타임 1순위. 12월에는 Christmas 편(10:05)으로 교체","usage":"","note":"","channel":{"name":"@SarahAndDuckOfficial","url":"https://www.youtube.com/@SarahAndDuckOfficial","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"42vHfVmvkIE","title":"Bread Bike (Full Episode)","dur":"7:00","views":"6만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=42vHfVmvkIE"},{"vid":"O5VLQOqUk9w","title":"Petal Light Picking (Full Episode)","dur":"7:00","views":"6만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=O5VLQOqUk9w"},{"vid":"cdLYN3LCNW4","title":"Christmas with Sarah and Duck","dur":"10:05","views":"41만","embed":true,"seasonal":"12월","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=cdLYN3LCNW4"},{"vid":"F87fpmUgPUA","title":"30 mins - Full Episodes 11","dur":"26:31","views":"124만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=F87fpmUgPUA"}],"_durs":["7:00","7:00","10:05","26:31"]},{"id":33,"tab":"bedtime","name":"In the Night Garden","nameKr":"꼬꼬마 꿈동산","topic":"😴 잔잔한 영상","stim":"low","stimLabel":"🟢 저자극","stimHint":"잠자리 전에 좋아요","age":"","why":"수면 전문가 공동 기획 잠자리 쇼. 매 편 캐릭터들이 자러 가는 루틴으로 끝남.","cautions":"","usage":"","note":"수면 전문가 공동 기획 잠자리 쇼. 매 편 캐릭터들이 자러 가는 루틴으로 끝남.","channel":{"name":"In The Night Garden - WildBrain (BBC 공식 배급)","url":"","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"7qOBljXMWhI","title":"In the Night Garden - 2 Hour Compilation!","dur":"","views":"","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=7qOBljXMWhI"}],"_durs":[]},{"id":34,"tab":"bedtime","name":"Super Simple Songs - Lullabies","nameKr":"슈퍼심플송 자장가","topic":"🎧 자장가·오디오","stim":"low","stimLabel":"🟢 저자극","stimHint":"잠자리 전에 좋아요","age":"","why":"불 끄고 오디오만으로 흘려듣기 좋은 자장가 트랙.","cautions":"","usage":"","note":"불 끄고 오디오만으로 흘려듣기 좋은 자장가 트랙.","channel":{"name":"@SuperSimpleSongs","url":"","alt":""},"external":"","embedAllowed":true,"videos":[{"vid":"OKbpLQp509Y","title":"Sweet Dreams (Goodnight Song) | Soothing Lullaby","dur":"","views":"","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=OKbpLQp509Y"}],"_durs":[]},{"id":35,"tab":"bedtime","name":"Storyline Online","nameKr":"스토리라인 온라인 (첫째용 동화 낭독)","topic":"🎧 자장가·오디오","stim":"low","stimLabel":"🟢 저자극","stimHint":"잠자리 전에 좋아요","age":"","why":"광고 없는 무료 동화책 낭독 사이트. 약관상 임베드 불가, 새 창 링크 연결.","cautions":"","usage":"","note":"광고 없는 무료 동화책 낭독 사이트. 약관상 임베드 불가, 새 창 링크 연결.","channel":{"name":"https://storylineonline.net/","url":"https://storylineonline.net/","alt":""},"external":"https://storylineonline.net/","embedAllowed":false,"videos":[],"_durs":[]}],"ort":{"channelName":"Oxford Owl - Learning at Home","channelUrl":"https://www.youtube.com/@OxfordOwlHome","ebookUrl":"https://www.oxfordowl.co.uk/for-home/library-page?series=Oxford+Reading+Tree&view=details","ebookNote":"무료 Parent 가입 후 이용. 사이트 자체 안내로 모바일 최적화 아님(PC/태블릿 권장). ORT 레벨당 2~10권 제공.","videos":[{"vid":"8GFDBQPjZQM","title":"The Bigfoot Mystery (Biff, Chip & Kipper, Stage 4, 5-7세)","dur":"6:22","views":"170K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=8GFDBQPjZQM"},{"vid":"alwvNtVIdOc","title":"The Strange Old House (Stage 5, 6-8세)","dur":"10:38","views":"74K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=alwvNtVIdOc"},{"vid":"CTipegFbxkw","title":"Cat Naps (Julia Donaldson Songbirds)","dur":"1:57","views":"37K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=CTipegFbxkw"},{"vid":"WMah2_li9g8","title":"The Odd Pet (Songbirds)","dur":"2:14","views":"59K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=WMah2_li9g8"},{"vid":"rQHHUhL86fI","title":"Mum Bug's Bag (Songbirds)","dur":"1:59","views":"31K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=rQHHUhL86fI"},{"vid":"b6JX4AuQbMs","title":"The Little Red Hen (Traditional Tales)","dur":"5:01","views":"26K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=b6JX4AuQbMs"},{"vid":"UsuOibyhgXM","title":"The Big Carrot (Traditional Tales)","dur":"5:40","views":"12K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=UsuOibyhgXM"},{"vid":"Se2pbMyLfO8","title":"Chicken Licken (Traditional Tales)","dur":"4:17","views":"18K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=Se2pbMyLfO8"},{"vid":"LfoA_rr5Eto","title":"The Sand Witch (Chapter books, 8세)","dur":"14:02","views":"53K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=LfoA_rr5Eto"},{"vid":"N8SlZmt95Ak","title":"Yummy Scrummy (Chapter books)","dur":"21:39","views":"19K","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=N8SlZmt95Ak"},{"vid":"gI1Wjl_QXCI","title":"Winnie and Wilbur Meet Santa (12월)","dur":"7:12","views":"75K","embed":true,"seasonal":"12월","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=gI1Wjl_QXCI"},{"vid":"3Vn8q8UICVo","title":"Celebrating 40 Years of Oxford Reading Tree (Oxford Education)","dur":"","views":"","embed":true,"seasonal":"","note":"채널 소개용","bedtime":false,"url":"https://www.youtube.com/watch?v=3Vn8q8UICVo"}]},"cross":[{"id":29,"name":"Max & Ruby","nameKr":"맥스앤루비","videos":[{"vid":"sYYCyuvhIBU","title":"Ruby's Bedtime Story / Ruby's Amazing Maze / Max's Nightlight","dur":"23:36","views":"97만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=sYYCyuvhIBU"},{"vid":"4OoJ6xK6DOo","title":"Max's Bedtime (Ep.1C, Treehouse Direct)","dur":"8:52","views":"158만","embed":true,"seasonal":"","note":"","bedtime":true,"url":"https://www.youtube.com/watch?v=4OoJ6xK6DOo"}]},{"id":22,"name":"Tumble Leaf","nameKr":"덤블리프","videos":[{"vid":"fAgpQYtlTw4","title":"SUBMARINE ADVENTURE","dur":"7:17","views":"3만","embed":true,"seasonal":"","note":"","bedtime":false,"url":"https://www.youtube.com/watch?v=fAgpQYtlTw4"}]}],"channels":[{"name":"Super Simple Play with Caitie!","why":"실사 선생님 + 만들기·게임. 슈심송 다음 활동 단계","age":"3~6y","url":"https://www.youtube.com/@SuperSimplePlay","subs":"5.25M"}],"legend":{"low":"컷 4초 이상, 여백 많음, 잔잔한 음악","medium":"컷 2~4초, 색 선명하나 과하지 않음","fast":"컷 1~2초, 카메라 무빙·효과음 많음"},"checkedAt":"2026-11-30"};
+const STATS = {"series": 30, "seriesAll": 33, "videos": 90, "embed": 87, "linkOnly": 4};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const thumbOf = (v) => 'https://i.ytimg.com/vi/' + v.vid + '/hqdefault.jpg';
+const watchOf = (v) => v.url || ('https://www.youtube.com/watch?v=' + v.vid);
+const embedOf = (v) => 'https://www.youtube-nocookie.com/embed/' + v.vid + '?rel=0&playsinline=1&autoplay=1';
+
+function toSec(d){ const m = String(d||'').match(/^(?:(\d+):)?(\d{1,2}):(\d{1,2})$/); if(!m) return null; return m[1] ? (+m[1])*3600 + (+m[2])*60 + (+m[3]) : (+m[2])*60 + (+m[3]); }
+function fmtSec(s){ const m = Math.floor(s/60), r = s%60; return m + ':' + String(r).padStart(2,'0'); }
+function durRange(vids){
+  const secs = vids.map(v => toSec(v.dur)).filter(x => x != null).sort((a,b)=>a-b);
+  if (!secs.length) return '';
+  const a = secs[0], b = secs[secs.length-1];
+  if (b - a <= 30) return '한 편 ' + fmtSec(a);
+  if (a >= 3600) return '한 편 ' + Math.round(a/3600) + '~' + Math.round(b/3600) + '시간';
+  if (Math.floor(a/60) === Math.floor(b/60)) return '한 편 ' + Math.floor(a/60) + '~' + Math.ceil(b/60) + '분';
+  return Math.floor(a/60) + '~' + Math.ceil(b/60) + '분';
+}
+
+/* ---------- storage ---------- */
+const FAV_KEY = 'ekg.fav.v1', REC_KEY = 'ekg.recent.v1';
+const readLS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } };
+const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+let favs = readLS(FAV_KEY, []);
+let recent = readLS(REC_KEY, []);
+
+/* ---------- index ---------- */
+const VINDEX = new Map();   // vid -> {v, s}
+const ALL = [];
+DATA.series.forEach(s => s.videos.forEach(v => { VINDEX.set(v.vid, {v, s}); ALL.push({v, s}); }));
+DATA.ort.videos.forEach(v => { if (!VINDEX.has(v.vid)) VINDEX.set(v.vid, {v, s: {id:'ort', name:'ORT 옥스포드 스토리텔러', tab:'stage3', topic:'', stim:'mid', stimLabel:'', age:'', why:''}}); });
+function seriesOf(vid){ return VINDEX.get(vid); }
+
+/* ---------- state ---------- */
+let tab = 'stage1';
+let topic = 'all';
+let favOnly = false;
+
+/* ---------- hero stats ---------- */
+$('#stats').innerHTML = [
+  '<span class="stat">시리즈 <b>' + STATS.seriesAll + '개</b></span>',
+  '<span class="stat">영상 <b>' + STATS.videos + '편</b></span>',
+  '<span class="stat">임베드 재생 <b>' + STATS.embed + '편</b></span>',
+  '<span class="stat">새 창 링크 <b>' + STATS.linkOnly + '곳</b></span>'
+].join('');
+$('#checkedAt').textContent = DATA.checkedAt;
+
+/* ---------- tabs ---------- */
+$('#tabs').innerHTML = DATA.series.length ? DATA.tabs.map(t =>
+  '<button class="tab" role="tab" id="tab-' + t.id + '" data-tab="' + t.id + '" aria-selected="false">' +
+    '<span class="em">' + t.emoji + '</span>' + t.label +
+  '</button>').join('') : '';
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab; topic = 'all'; favOnly = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---------- render ---------- */
+function topicList(tabId){
+  const seen = [];
+  DATA.series.filter(s => s.tab === tabId && s.topic).forEach(s => { if (!seen.includes(s.topic)) seen.push(s.topic); });
+  return seen;
+}
+
+function tabMeta(t){ return DATA.tabs.find(x => x.id === t) || DATA.tabs[0]; }
+
+function favCountText(){ return favs.length ? ' ' + favs.length : ''; }
+
+function chipsHTML(tabId){
+  const topics = topicList(tabId);
+  let h = '<button class="chip fav" data-fav-filter="1" aria-pressed="' + favOnly + '">♥ 즐겨찾기<span class="n">' + favs.length + '</span></button>';
+  h += '<button class="chip" data-topic="all" aria-pressed="' + (!favOnly && topic === 'all') + '">전체 보기<span class="n">' + DATA.series.filter(s => s.tab === tabId).length + '</span></button>';
+  h += topics.map(t => {
+    const n = DATA.series.filter(s => s.tab === tabId && s.topic === t).length;
+    return '<button class="chip" data-topic="' + esc(t) + '" aria-pressed="' + (!favOnly && topic === t) + '">' + esc(t) + '<span class="n">' + n + '</span></button>';
+  }).join('');
+  return h;
+}
+
+function videoRow(v, opts){
+  opts = opts || {};
+  const isFav = favs.includes(v.vid);
+  const meta = [];
+  if (v.views) meta.push('조회 ' + v.views);
+  if (opts.seriesName) meta.push(opts.seriesName);
+  if (v.seasonal) meta.push(v.seasonal + ' 한정');
+  else if (v.note) meta.push(v.note);
+  if (!v.embed) meta.push('새 창에서 열림');
+  const thumb = v.embed
+    ? '<span class="vplay"><span>▶</span></span>'
+    : '<span class="vplay" style="background:rgba(40,30,24,.30)"><span class="ext">↗</span></span>';
+  return '<div class="vrow" role="button" tabindex="0" data-vid="' + esc(v.vid) + '" aria-label="' + esc(v.title) + '">' +
+    '<span class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="104" height="59">' +
+      (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '') + thumb + '</span>' +
+    '<span class="vmeta"><span class="vt">' + esc(v.title) + '</span>' +
+      (meta.length ? '<span class="vs">' + esc(meta.join(' · ')) + '</span>' : '') + '</span>' +
+    '<button class="heart" data-fav="' + esc(v.vid) + '" aria-pressed="' + isFav + '" aria-label="즐겨찾기">' + (isFav ? '♥' : '♡') + '</button>' +
+  '</div>';
+}
+
+function cardHTML(s){
+  if (!s.videos.length) {
+    return '<article class="card infocard">' +
+      '<div class="ctop"><span class="badge low">' + esc(s.stimLabel) + '</span>' +
+        '<div class="ctitle"><h3>' + esc(s.name) + '</h3><p class="ko">' + esc(s.nameKr) + '</p></div></div>' +
+      '<p class="why">' + esc(s.why) + '</p>' +
+      (s.cautions ? '<p class="why" style="color:#8A6A50">⚠️ ' + esc(s.cautions) + '</p>' : '') +
+      '<div class="tags"><span class="tag warn">공식 영상 없음 · 카드 대신 안내</span></div>' +
+    '</article>';
+  }
+  const tags = [];
+  if (s.age) tags.push('<span class="tag">' + esc(s.age) + '</span>');
+  const dr = durRange(s.videos); if (dr) tags.push('<span class="tag">' + esc(dr) + '</span>');
+  if (s.usage) tags.push('<span class="tag hi">' + esc(s.usage) + '</span>');
+  if (s.videos.some(v => !v.embed)) tags.push('<span class="tag warn">일부 새 창 링크</span>');
+  if (s.external) tags.push('<span class="tag warn">새 창에서 열기</span>');
+  let h = '<article class="card">' +
+    '<div class="ctop"><span class="badge ' + s.stim + '">' + esc(s.stimLabel) + '</span>' +
+      '<div class="ctitle"><h3>' + esc(s.name) + '</h3><p class="ko">' + esc(s.nameKr) + '</p></div></div>' +
+    '<p class="why">' + esc(s.why) + '</p>' +
+    (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '') +
+    '<div class="vlist">' + s.videos.map(v => videoRow(v)).join('') + '</div>';
+  if (s.cautions) {
+    h += '<details class="cau"><summary>⚠️ 주의할 점 <span class="arw">▼</span></summary><div class="cbody">' + esc(s.cautions) + '</div></details>';
+  }
+  if (s.external) {
+    h += '<a class="biglink" style="margin-top:10px;box-shadow:none;background:var(--cream)" href="' + esc(s.external) + '" target="_blank" rel="noopener">' +
+      '<span class="bi">↗</span><span><span class="bt">' + esc(s.name) + ' 열기</span><span class="bn">약관상 페이지 안에서 재생할 수 없어 새 창으로 열려요</span></span><span class="ba">새 창</span></a>';
+  }
+  if (s.channel && s.channel.url) {
+    h += '<a class="chan" href="' + esc(s.channel.url) + '" target="_blank" rel="noopener">공식 채널 ' + esc(s.channel.name || '') + ' ↗</a>';
+  }
+  return h + '</article>';
+}
+
+function favSection(){
+  if (!favs.length) {
+    return '<div class="empty"><span class="e1">🤍</span>아직 즐겨찾기한 영상이 없어요.<br>카드 오른쪽 <b>♡</b>를 눌러 두면 여기에 모여요.</div>';
+  }
+  const rows = favs.map(vid => { const hit = VINDEX.get(vid); return hit ? videoRow(hit.v, { seriesName: hit.s.name }) : ''; }).filter(Boolean).join('');
+  return '<div class="cards">' + rows + '</div>';
+}
+
+function ortSection(){
+  if (!DATA.ort.videos.length) return '';
+  return '<section class="sec">' +
+    '<div class="sechead"><span class="bar"></span><h2>ORT · 옥스포드 스토리텔러</h2><span class="cnt">' + DATA.ort.videos.length + '편</span></div>' +
+    '<p class="secdesc">책을 읽어주는 성우 영상이에요. 페이지 안에서 바로 재생돼요. 책은 아래 <b>무료 eBook</b>에서 같은 레벨로 이어 보세요.</p>' +
+    '<div class="vlist">' + DATA.ort.videos.map(v => videoRow(v, { seriesName: 'ORT' })).join('') + '</div>' +
+    '<a class="biglink" style="margin-top:10px" href="' + esc(DATA.ort.ebookUrl) + '" target="_blank" rel="noopener">' +
+      '<span class="bi">📚</span><span><span class="bt">ORT 무료 eBook 라이브러리</span><span class="bn">무료 가입 후 이용 · PC·태블릿에서 열면 더 좋아요</span></span><span class="ba">새 창 ↗</span></a>' +
+  '</section>';
+}
+
+function crossSection(){
+  if (!DATA.cross.length) return '';
+  return '<section class="sec">' +
+    '<div class="sechead"><span class="bar"></span><h2>베드타임에도 좋아요</h2><span class="cnt">' + DATA.cross.length + '시리즈</span></div>' +
+    '<p class="secdesc">다른 칸에서 잠자리용으로 고른 편이에요.</p>' +
+    '<div class="cards" style="padding:0">' + DATA.cross.map(c =>
+      '<article class="card" style="margin-bottom:10px"><div class="ctitle"><h3>' + esc(c.name) + '</h3><p class="ko">' + esc(c.nameKr) + '</p></div>' +
+      '<div class="vlist">' + c.videos.map(v => videoRow(v)).join('') + '</div></article>').join('') +
+    '</div></section>';
+}
+
+function channelSection(){
+  if (!DATA.channels.length) return '';
+  return '<section class="sec">' +
+    '<div class="sechead"><span class="bar"></span><h2>채널로 바로 가기</h2></div>' +
+    '<p class="secdesc">영상이 계속 갱신되는 채널이라, 익숙해지면 채널째로 보여주세요.</p>' +
+    DATA.channels.map(c => '<a class="biglink" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+      '<span class="bi">📺</span><span><span class="bt">' + esc(c.name) + '</span><span class="bn">' + esc(c.age + ' · ' + c.why) + '</span></span><span class="ba">채널 ↗</span></a>').join('') +
+  '</section>';
+}
+
+function recentSection(){
+  if (!recent.length || favOnly) return '';
+  return '<section class="sec">' +
+    '<div class="sechead"><span class="bar"></span><h2>최근 본 영상</h2><button class="clear" id="clearRecent">기록 지우기</button></div>' +
+    '<div class="rstrip">' + recent.map(r => {
+      const hit = VINDEX.get(r.vid); if (!hit) return '';
+      return '<div class="rcard" role="button" tabindex="0" data-vid="' + esc(r.vid) + '">' +
+        '<div class="rthumb"><img src="' + esc(thumbOf(hit.v)) + '" alt="" loading="lazy" width="126" height="71"></div>' +
+        '<p class="rt">' + esc(r.title) + '</p><p class="rs">' + esc(r.series) + '</p></div>';
+    }).join('') + '</div></section>';
+}
+
+function render(){
+  const tm = tabMeta(tab);
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'));
+
+  let list = DATA.series.filter(s => s.tab === tab);
+  if (topic !== 'all') list = list.filter(s => s.topic === topic);
+  const vcount = list.reduce((a, s) => a + s.videos.length, 0);
+
+  let h = '<section class="th"><h2><span class="em">' + tm.emoji + '</span><span class="num">' + tm.label + '</span></h2>' +
+    '<p>' + esc(tm.desc) + '</p><span class="tip">💡 ' + esc(tm.note) + '</span></section>' +
+    '<div class="tools"><div class="chips" id="chips">' + chipsHTML(tab) + '</div></div>';
+
+  if (favOnly) {
+    h += '<p class="result-note">즐겨찾기 ' + favs.length + '편 · 이 기기에만 저장돼요</p>' + favSection();
+  } else {
+    h += '<p class="result-note">' + (topic === 'all' ? '시리즈 ' + list.length + '개' : esc(topic) + ' · 시리즈 ' + list.length + '개') + ' · 영상 ' + vcount + '편</p>' +
+      '<div class="cards">' + list.map(cardHTML).join('') + '</div>';
+    if (topic === 'all') {
+      if (tab === 'stage1') h += channelSection();
+      if (tab === 'stage3') h += ortSection();
+      if (tab === 'bedtime') h += crossSection();
+      h += recentSection();
+    }
+    if (!list.length) h = h.replace('<div class="cards"></div>', '') + '<div class="empty"><span class="e1">🔎</span>이 주제에 맞는 영상이 아직 없어요.<br>다른 주제를 눌러 보세요.</div>';
+  }
+  $('#main').innerHTML = h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', (e) => {
+  const hb = e.target.closest('[data-fav]');
+  if (hb) { e.stopPropagation(); toggleFav(hb.dataset.fav); return; }
+  const cr = e.target.closest('#clearRecent');
+  if (cr) { recent = []; writeLS(REC_KEY, recent); render(); return; }
+  const ff = e.target.closest('[data-fav-filter]');
+  if (ff) { favOnly = true; topic = 'all'; render(); return; }
+  const tb = e.target.closest('[data-topic]');
+  if (tb) { favOnly = false; topic = tb.dataset.topic; render(); return; }
+  const vr = e.target.closest('[data-vid]');
+  if (vr) { openVideo(vr.dataset.vid); return; }
+  const cl = e.target.closest('[data-close]');
+  if (cl) { closeSheet(); return; }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#sheet').classList.contains('on')) { closeSheet(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.vrow, .rcard, .vrow *, .rcard *')) {
+    const row = e.target.closest('[data-vid]'); if (row) { e.preventDefault(); openVideo(row.dataset.vid); }
+  }
+});
+
+/* ---------- favorites ---------- */
+function toggleFav(vid){
+  const i = favs.indexOf(vid);
+  if (i >= 0) favs.splice(i, 1); else favs.unshift(vid);
+  writeLS(FAV_KEY, favs);
+  $$('[data-fav="' + vid + '"]').forEach(b => {
+    const on = favs.includes(vid);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '♥' : '♡';
+  });
+  const sfb = $('#sheetFav');
+  if (sfb.dataset.vid === vid) { const on = favs.includes(vid); sfb.setAttribute('aria-pressed', on ? 'true' : 'false'); sfb.textContent = on ? '♥' : '♡'; }
+  const chipn = $('[data-fav-filter] .n'); if (chipn) chipn.textContent = favs.length;
+  if (favOnly) render();
+}
+
+/* ---------- sheet ---------- */
+const sheet = $('#sheet'), player = $('#player');
+let current = null;
+function openVideo(vid){
+  const hit = VINDEX.get(vid); if (!hit) return;
+  const {v, s} = hit;
+  current = {v, s};
+  const kicker = s.tab === 'stage3' && s.id === 'ort' ? 'ORT · 스토리텔러' : ((tabMeta(s.tab).label) + (s.topic ? ' · ' + s.topic : ''));
+  $('#sheetKicker').textContent = kicker;
+  $('#sheetTitle').textContent = v.title;
+  const meta = [v.dur, v.views ? '조회 ' + v.views : '', v.seasonal ? v.seasonal + ' 한정' : ''].filter(Boolean).join(' · ');
+  $('#sheetMeta').textContent = meta;
+  const sfb = $('#sheetFav');
+  sfb.dataset.vid = vid;
+  sfb.setAttribute('aria-pressed', favs.includes(vid) ? 'true' : 'false');
+  sfb.textContent = favs.includes(vid) ? '♥' : '♡';
+
+  if (v.embed) {
+    player.innerHTML = '<iframe src="' + esc(embedOf(v)) + '" title="' + esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>';
+    $('#sheetHint').hidden = false;
+    $('#sheetHint').innerHTML = '플레이어가 검게만 나오거나 재생이 안 되면 위 버튼을 눌러 주세요. 인스타 안에서 열었다면 <b>⋯ → 외부 브라우저로 열기</b>가 가장 확실해요.';
+  } else {
+    player.innerHTML = '<div class="ph"><span class="big">↗</span>이 영상은 페이지 안에서 재생할 수 없어요.<br>아래 버튼으로 유튜브에서 열어 주세요.</div>';
+    $('#sheetHint').hidden = true;
+  }
+  $('#sheetOpen').href = watchOf(v);
+  const extra = [];
+  if (s.cautions) extra.push('<b>주의</b> · ' + esc(s.cautions));
+  if (s.external) extra.push('<b>새 창</b> · 약관상 페이지 안에서 재생할 수 없어 새 창으로 열려요.');
+  if (v.note) extra.push('<b>메모</b> · ' + esc(v.note));
+  const se = $('#sheetExtra');
+  if (extra.length) { se.hidden = false; se.innerHTML = extra.join('<br>'); } else { se.hidden = true; se.innerHTML = ''; }
+
+  sheet.classList.add('on');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  pushRecent(v, s);
+}
+function closeSheet(){
+  sheet.classList.remove('on');
+  sheet.setAttribute('aria-hidden', 'true');
+  player.innerHTML = '<div class="ph">영상을 불러오는 중…</div>';
+  document.body.style.overflow = '';
+  current = null;
+}
+function pushRecent(v, s){
+  recent = recent.filter(r => r.vid !== v.vid);
+  recent.unshift({ vid: v.vid, title: v.title, series: s.name, t: Date.now() });
+  recent = recent.slice(0, 8);
+  writeLS(REC_KEY, recent);
+  render();
+}
+
+/* ---------- start ---------- */
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

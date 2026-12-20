@@ -15,6 +15,9 @@ STIM = {
 }
 
 TABS = [
+    {"id": "map", "label": "레벨 지도", "emoji": "🗺️",
+     "desc": "인기 영어영상 레벨 지도를 투아이맘용으로 다시 그렸어요. 칩을 탭하면 한 줄 팁과 바로 재생할 영상이 열려요.",
+     "note": "위로 갈수록 단어가 어렵고, 오른쪽일수록 말이 빠르고 반복이 적어요."},
     {"id": "stage1", "label": "1단계", "emoji": "🌱",
      "desc": "첫 영어노출 · 24~36개월부터. 노래 3개 + 사람 1개면 충분해요.",
      "note": "하루 한 편, 2분이면 끄기 좋아요."},
@@ -107,6 +110,8 @@ def norm_series(s, tab):
             "alt": s.get("alt_channel_url", ""),
         },
         "external": s.get("external_link", ""),
+        "level": s.get("map_level", 0),
+        "levelTip": s.get("level_tip", ""),
         "embedAllowed": bool(s.get("embed", True)),
         "videos": vids,
         "_durs": durs,
@@ -153,6 +158,7 @@ payload = {
     "channels": channels,
     "legend": data["meta"]["stimulus_scale"],
     "checkedAt": data["meta"]["checked_at"],
+    "levelMap": data.get("level_map"),
 }
 
 total_videos = sum(len(s["videos"]) for s in series)

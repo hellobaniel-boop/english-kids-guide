@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>@twoai_mom × 자극 적은 유아 영어영상 가이드</title>
-<meta name="description" content="29개월 첫 영어노출부터 8살 스토리까지, 단계·주제별로 고른 유아 영어영상 90편. 유튜브 공식 채널 영상만 담았어요.">
+<meta name="description" content="29개월 첫 영어노출부터 8살 스토리까지, 단계·주제별로 고른 유아 영어영상. 레벨 지도로 시작점을 찾고 유튜브 공식 채널 영상만 담았어요.">
 <meta name="theme-color" content="#FFFAF2">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -306,6 +306,103 @@ body{
 .shint{font-size:11.3px; color:var(--ink-mute); line-height:1.65; margin:9px 2px 0}
 .sextra{margin-top:11px; font-size:12px; color:var(--ink-soft); background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; line-height:1.65}
 .sextra b{color:var(--ink)}
+/* ---------- level map (2026-12-20) ---------- */
+.heromap{
+  display:flex; align-items:center; gap:8px; width:100%; margin-top:13px;
+  background:#1E3D2E; color:#FCF6E8; border:none; border-radius:14px; padding:12px 14px;
+  font:inherit; font-size:13.4px; font-weight:800; letter-spacing:-.02em; text-align:left; cursor:pointer;
+  box-shadow:0 6px 16px rgba(30,61,46,.24);
+}
+.heromap .ar{margin-left:auto; opacity:.85; font-size:12px; flex:none}
+.heromap[hidden]{display:none}
+.tab[data-tab="map"]{background:#F6DA7F; color:#1E3D2E; border-color:rgba(30,61,46,.15)}
+.tab[data-tab="map"][aria-selected="true"]{
+  background:#1E3D2E; color:#FCF6E8; border-color:#1E3D2E; box-shadow:0 4px 14px rgba(30,61,46,.28);
+}
+.mapwrap{padding:0 12px; margin-top:12px}
+.mapcard{
+  background:#FCF6E8; border:1px solid rgba(30,61,46,.16); border-radius:22px;
+  padding:14px 10px 8px; box-shadow:0 6px 20px rgba(30,61,46,.08);
+}
+.maphead{padding:0 6px 6px}
+.mapkicker{margin:0 0 4px; font-size:10.8px; font-weight:800; letter-spacing:.02em; color:rgba(30,61,46,.72)}
+.maphead h3{margin:0; font-size:19px; font-weight:800; line-height:1.32; letter-spacing:-.03em; color:#1E3D2E}
+.mapsub{margin:5px 0 0; font-size:11.8px; color:rgba(30,61,46,.70); line-height:1.5}
+.mapsub b{color:#1E3D2E}
+.mapaxis{display:flex; padding:4px 2px 1px}
+.mapaxis.top{justify-content:flex-start}
+.mapaxis.bot{justify-content:flex-end; padding-top:5px}
+.axlab{
+  font-size:10.8px; font-weight:800; color:#1E3D2E; background:rgba(246,218,127,.6);
+  border:1px solid rgba(30,61,46,.14); border-radius:999px; padding:2px 8px; line-height:1.5; white-space:nowrap;
+}
+.mapplot{position:relative; width:100%; aspect-ratio:330 / 464; border-radius:14px; overflow:hidden}
+.mapsvg{position:absolute; inset:0; width:100%; height:100%; display:block}
+.mlv{
+  position:absolute; transform:translate(-50%,-50%); font-size:11.5px; font-weight:800; color:#1E3D2E;
+  background:rgba(252,246,232,.72); border-radius:8px; padding:1px 7px; line-height:1.5; letter-spacing:-.01em;
+  pointer-events:none; white-space:nowrap;
+}
+.mchip{
+  position:absolute; transform:translate(-50%,-50%);
+  background:#FFFDF8; color:#1E3D2E; border:1px solid rgba(30,61,46,.30); border-radius:999px;
+  padding:3px 8px; font:inherit; font-size:11px; font-weight:700; line-height:1.35; letter-spacing:-.03em;
+  white-space:nowrap; cursor:pointer; box-shadow:0 2px 6px rgba(30,61,46,.14);
+  transition:transform .12s, box-shadow .12s;
+}
+.mchip:active{transform:translate(-50%,-50%) scale(.94); box-shadow:0 1px 3px rgba(30,61,46,.2)}
+.mchip:focus-visible{outline:2px solid #1E3D2E; outline-offset:2px}
+.lvlegend{display:flex; flex-direction:column; gap:7px; padding:0 4px}
+.lvrow{
+  display:flex; gap:9px; align-items:flex-start; background:#fff; border:1px solid var(--line);
+  border-radius:14px; padding:9px 11px; box-shadow:var(--shadow);
+}
+.lvrow .sw{
+  width:30px; height:30px; border-radius:9px; flex:none; display:flex; align-items:center; justify-content:center;
+  font-size:12.5px; font-weight:800; color:#1E3D2E; border:1px solid rgba(30,61,46,.16);
+}
+.lvrow b{font-size:12.6px; font-weight:800; color:#1E3D2E; display:block; line-height:1.4; letter-spacing:-.02em}
+.lvrow p{margin:2px 0 0; font-size:11.6px; color:var(--ink-soft); line-height:1.55}
+.lvrow .n{margin-left:auto; font-size:10.8px; font-weight:800; color:var(--ink-soft); background:var(--cream2); border-radius:999px; padding:2px 8px; flex:none}
+.extragrp{display:flex; align-items:flex-start; gap:8px; padding:0 4px; margin-bottom:10px}
+.exlv{
+  flex:none; font-size:10.6px; font-weight:800; color:#1E3D2E; border-radius:8px; padding:3px 7px; margin-top:2px;
+  white-space:nowrap; border:1px solid rgba(30,61,46,.14);
+}
+.exchips{display:flex; flex-wrap:wrap; gap:6px; min-width:0}
+.xchip{
+  appearance:none; font:inherit; font-size:11.8px; font-weight:700; color:#1E3D2E; background:#fff;
+  border:1px solid rgba(30,61,46,.20); border-radius:999px; padding:5px 10px; cursor:pointer; line-height:1.35;
+  box-shadow:0 1px 4px rgba(30,61,46,.08); letter-spacing:-.02em;
+}
+.xchip:active{transform:scale(.97)}
+.mapcredit{margin:14px 20px 0; font-size:11.3px; color:var(--ink-mute); line-height:1.65}
+.mapcredit b{color:var(--ink-soft)}
+/* series sheet */
+.sbadges{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 9px}
+.lvb{
+  font-size:10.5px; font-weight:800; padding:4px 8px; border-radius:8px; color:#1E3D2E;
+  border:1px solid rgba(30,61,46,.16); white-space:nowrap; letter-spacing:-.01em;
+}
+.stip{
+  margin:0 0 10px; background:#FCF6E8; border:1px solid rgba(30,61,46,.14); border-radius:12px;
+  padding:9px 11px; font-size:12.2px; line-height:1.6; color:#2E4A3A;
+}
+.stip b{display:block; font-size:10.6px; color:rgba(30,61,46,.66); letter-spacing:.02em; margin-bottom:2px; font-weight:800}
+.eplist{display:flex; flex-direction:column; gap:7px; margin-top:11px}
+.eplabel{margin:2px 2px 0; font-size:11px; font-weight:800; color:var(--ink-mute); letter-spacing:-.01em}
+.eprow{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:#fff; border:1px solid var(--line);
+  border-radius:13px; padding:7px; cursor:pointer; font:inherit; color:inherit; min-height:64px; transition:.14s;
+}
+.eprow .vthumb{width:92px; height:52px}
+.eprow.on{border-color:#1E3D2E; box-shadow:inset 0 0 0 1.5px #1E3D2E; background:#FCF6E8}
+.epnone{background:#fff; border:1px dashed rgba(63,53,44,.16); border-radius:13px; padding:12px; font-size:12.2px; color:var(--ink-soft); line-height:1.65}
+.goback{
+  display:block; width:100%; margin-top:11px; background:#fff; border:1px solid rgba(30,61,46,.2); border-radius:12px;
+  padding:11px; font:inherit; font-size:12.6px; font-weight:800; color:#1E3D2E; cursor:pointer;
+}
+.goback[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 </style>
 </head>
@@ -325,6 +422,7 @@ body{
     </div>
 
     <div class="stats" id="stats"></div>
+    <button class="heromap" id="heroMapBtn" type="button" data-goto-tab="map"><span>🗺️</span>레벨 지도로 우리 아이 시작점 찾기<span class="ar">→</span></button>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="단계 탭" id="tabs"></nav>
@@ -362,6 +460,29 @@ body{
     <a class="ytbtn" id="sheetOpen" target="_blank" rel="noopener">▶ 유튜브 앱에서 바로 열기 <span class="ar">↗</span></a>
     <p class="shint" id="sheetHint">플레이어가 검게만 나오거나 재생이 안 되면 위 버튼을 눌러 주세요. 인스타 안에서 열었다면 <b>⋯ → 외부 브라우저로 열기</b>가 가장 확실해요.</p>
     <div class="sextra" id="sheetExtra" hidden></div>
+  </div>
+</div>
+
+<div class="sheet" id="ssheet" aria-hidden="true">
+  <div class="bd" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="ssheetTitle">
+    <div class="grab"></div>
+    <div class="shead">
+      <div style="min-width:0;flex:1">
+        <p class="k" id="ssheetKicker">레벨</p>
+        <h2 id="ssheetTitle">—</h2>
+        <p class="m" id="ssheetMeta"></p>
+      </div>
+      <button class="xbtn" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="sbadges" id="ssheetBadges"></div>
+    <div class="stip" id="ssheetTip"></div>
+    <div class="player" id="splayer"><div class="ph">영상을 불러오는 중…</div></div>
+    <a class="ytbtn" id="ssheetOpen" target="_blank" rel="noopener">▶ 유튜브 앱에서 바로 열기 <span class="ar">↗</span></a>
+    <p class="shint" id="ssheetHint">에피소드를 누르면 위에서 바로 재생돼요. 검게만 나오거나 재생이 안 되면 유튜브 버튼을 눌러 주세요.</p>
+    <div class="eplist" id="ssheetEps"></div>
+    <div class="sextra" id="ssheetExtra" hidden></div>
+    <button class="goback" id="ssheetGoto" type="button" data-goto-series="">전체 목록 카드에서 보기 →</button>
   </div>
 </div>
 
@@ -410,10 +531,15 @@ const ALL = [];
 DATA.series.forEach(s => s.videos.forEach(v => { VINDEX.set(v.vid, {v, s}); ALL.push({v, s}); }));
 DATA.ort.videos.forEach(v => { if (!VINDEX.has(v.vid)) VINDEX.set(v.vid, {v, s: {id:'ort', name:'ORT 옥스포드 스토리텔러', tab:'stage3', topic:'', stim:'mid', stimLabel:'', age:'', why:''}}); });
 function seriesOf(vid){ return VINDEX.get(vid); }
+const SMAP = new Map(DATA.series.map(s => [String(s.id), s]));
+const LM = DATA.levelMap || null;
+const LV = LM ? LM.levels : [];
+function lvOf(s){ return LV[Math.max(0, Math.min(LV.length - 1, (s.level || 1) - 1))] || { n: s.level || 1, title: '', short: '', desc: '', color: '#F6DA7F' }; }
+function shortName(s){ return ((s.nameKr || s.name || '').replace(/\([^)]*\)/g, '').trim()) || s.name || ''; }
 
 /* ---------- state ---------- */
 const QS = new URLSearchParams(location.search);
-let tab = DATA.tabs.some(t => t.id === QS.get('tab')) ? QS.get('tab') : 'stage1';
+let tab = DATA.tabs.some(t => t.id === QS.get('tab')) ? QS.get('tab') : 'map';
 let topic = QS.get('topic') || 'all';
 let favOnly = false;
 
@@ -488,7 +614,7 @@ function videoRow(v, opts){
 
 function cardHTML(s){
   if (!s.videos.length) {
-    let hi = '<article class="card infocard">' +
+    let hi = '<article class="card infocard" id="ser-' + s.id + '">' +
       '<div class="ctop"><span class="badge low">' + esc(s.stimLabel) + '</span>' +
         '<div class="ctitle"><h3>' + esc(s.name) + '</h3><p class="ko">' + esc(s.nameKr) + '</p></div></div>' +
       '<p class="why">' + esc(s.why) + '</p>' +
@@ -506,7 +632,7 @@ function cardHTML(s){
   if (s.usage) tags.push('<span class="tag hi">' + esc(s.usage) + '</span>');
   if (s.videos.some(v => !v.embed)) tags.push('<span class="tag warn">일부 새 창 링크</span>');
   if (s.external) tags.push('<span class="tag warn">새 창에서 열기</span>');
-  let h = '<article class="card">' +
+  let h = '<article class="card" id="ser-' + s.id + '">' +
     '<div class="ctop"><span class="badge ' + s.stim + '">' + esc(s.stimLabel) + '</span>' +
       '<div class="ctitle"><h3>' + esc(s.name) + '</h3><p class="ko">' + esc(s.nameKr) + '</p></div></div>' +
     '<p class="why">' + esc(s.why) + '</p>' +
@@ -580,6 +706,8 @@ function recentSection(){
 function render(){
   const tm = tabMeta(tab);
   $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'));
+  const hmb = $('#heroMapBtn'); if (hmb) hmb.hidden = (tab === 'map');
+  if (tab === 'map') { renderMap(); return; }
 
   let list = DATA.series.filter(s => s.tab === tab);
   if (topic !== 'all') list = list.filter(s => s.topic === topic);
@@ -609,6 +737,14 @@ function render(){
 document.addEventListener('click', (e) => {
   const hb = e.target.closest('[data-fav]');
   if (hb) { e.stopPropagation(); toggleFav(hb.dataset.fav); return; }
+  const sr = e.target.closest('[data-series]');
+  if (sr) { openSeries(sr.dataset.series); return; }
+  const ep = e.target.closest('[data-ep]');
+  if (ep) { const hit = VINDEX.get(ep.dataset.ep); if (hit) playSeriesVideo(hit.v, hit.s); return; }
+  const gs = e.target.closest('[data-goto-series]');
+  if (gs && gs.dataset.gotoSeries) { gotoSeries(gs.dataset.gotoSeries); return; }
+  const gt = e.target.closest('[data-goto-tab]');
+  if (gt) { tab = gt.dataset.gotoTab; topic = 'all'; favOnly = false; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const cr = e.target.closest('#clearRecent');
   if (cr) { recent = []; writeLS(REC_KEY, recent); render(); return; }
   const ff = e.target.closest('[data-fav-filter]');
@@ -621,7 +757,7 @@ document.addEventListener('click', (e) => {
   if (cl) { closeSheet(); return; }
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && $('#sheet').classList.contains('on')) { closeSheet(); return; }
+  if (e.key === 'Escape' && ($('#sheet').classList.contains('on') || $('#ssheet').classList.contains('on'))) { closeSheet(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.vrow, .rcard, .vrow *, .rcard *')) {
     const row = e.target.closest('[data-vid]'); if (row) { e.preventDefault(); openVideo(row.dataset.vid); }
   }
@@ -644,8 +780,8 @@ function toggleFav(vid){
 }
 
 /* ---------- sheet ---------- */
-const sheet = $('#sheet'), player = $('#player');
-let current = null;
+const sheet = $('#sheet'), player = $('#player'), ssheet = $('#ssheet'), splayer = $('#splayer');
+let current = null, sCurrent = null;
 function openVideo(vid){
   const hit = VINDEX.get(vid); if (!hit) return;
   const {v, s} = hit;
@@ -685,8 +821,13 @@ function closeSheet(){
   sheet.classList.remove('on');
   sheet.setAttribute('aria-hidden', 'true');
   player.innerHTML = '<div class="ph">영상을 불러오는 중…</div>';
+  if (ssheet) {
+    ssheet.classList.remove('on');
+    ssheet.setAttribute('aria-hidden', 'true');
+    splayer.innerHTML = '<div class="ph">영상을 불러오는 중…</div>';
+  }
   document.body.style.overflow = '';
-  current = null;
+  current = null; sCurrent = null;
 }
 function pushRecent(v, s){
   recent = recent.filter(r => r.vid !== v.vid);
@@ -694,6 +835,131 @@ function pushRecent(v, s){
   recent = recent.slice(0, 8);
   writeLS(REC_KEY, recent);
   render();
+}
+
+/* ---------- level map (2026-12-20) ---------- */
+function mapBandsSVG(){
+  const W = LM.plot.w, H = LM.plot.h, t = LM.plot.thresholds, t1 = t[0], t2 = t[1], t3 = t[2];
+  const x1 = (W * t1).toFixed(1), x2 = (W * t2).toFixed(1), x3 = (W * t3).toFixed(1);
+  const y1 = (H - H * t1).toFixed(1), y2 = (H - H * t2).toFixed(1), y3 = (H - H * t3).toFixed(1);
+  const arcOut = (tt) => 'A ' + (W * tt).toFixed(1) + ' ' + (H * tt).toFixed(1) + ' 0 0 0 0 ' + (H - H * tt).toFixed(1);
+  const arcIn = (tt) => 'A ' + (W * tt).toFixed(1) + ' ' + (H * tt).toFixed(1) + ' 0 0 1 ' + (W * tt).toFixed(1) + ' ' + H;
+  const d1 = 'M0 ' + H + ' L ' + x1 + ' ' + H + ' ' + arcOut(t1) + ' Z';
+  const d2 = 'M ' + x1 + ' ' + H + ' L ' + x2 + ' ' + H + ' ' + arcOut(t2) + ' L 0 ' + y1 + ' ' + arcIn(t1) + ' Z';
+  const d3 = 'M ' + x2 + ' ' + H + ' L ' + x3 + ' ' + H + ' ' + arcOut(t3) + ' L 0 ' + y2 + ' ' + arcIn(t2) + ' Z';
+  const d4 = 'M0 0 L ' + W + ' 0 L ' + W + ' ' + H + ' L ' + x3 + ' ' + H + ' ' + arcOut(t3) + ' L 0 ' + y3 + ' Z';
+  return [d1, d2, d3, d4].map((d, i) => '<path d="' + d + '" fill="' + LV[i].color + '" stroke="#FCF6E8" stroke-width="3" stroke-linejoin="round"/>').join('');
+}
+
+function renderMap(){
+  if (!LM || !LV.length) { $('#main').innerHTML = ''; return; }
+  const pos = LM.positions || {}, labels = LM.labels || {};
+  const onMap = LM.order.map(id => SMAP.get(String(id))).filter(Boolean);
+  const extras = DATA.series.filter(s => !pos[String(s.id)]);
+  const chips = onMap.map(s => {
+    const p = pos[String(s.id)]; if (!p) return '';
+    const lab = labels[String(s.id)] || shortName(s);
+    return '<button type="button" class="mchip" data-series="' + s.id + '" style="left:' + p.left + '%;top:' + p.top + '%" aria-label="레벨 ' + s.level + ' ' + esc(lab) + ' — 한 줄 팁과 영상 열기">' + esc(lab) + '</button>';
+  }).join('');
+  const lvLabels = LV.map(lv => {
+    const p = (LM.level_labels || {})[String(lv.n)]; if (!p) return '';
+    return '<span class="mlv" style="left:' + p.left + '%;top:' + p.top + '%">레벨 ' + lv.n + '</span>';
+  }).join('');
+  const legend = LV.map(lv => {
+    const n = DATA.series.filter(s => s.level === lv.n).length;
+    return '<div class="lvrow"><span class="sw" style="background:' + lv.color + '">' + lv.n + '</span>' +
+      '<div style="min-width:0;flex:1"><b>레벨 ' + lv.n + ' · ' + esc(lv.title) + '</b><p>' + esc(lv.desc) + '</p></div>' +
+      '<span class="n">' + n + '개</span></div>';
+  }).join('');
+  const extraGroups = LV.map(lv => {
+    const arr = extras.filter(s => s.level === lv.n);
+    if (!arr.length) return '';
+    return '<div class="extragrp"><span class="exlv" style="background:' + lv.color + '">레벨 ' + lv.n + '</span><div class="exchips">' +
+      arr.map(s => '<button type="button" class="xchip" data-series="' + s.id + '">' + esc(shortName(s)) + (s.tab === 'bedtime' ? ' 🌙' : '') + '</button>').join('') +
+      '</div></div>';
+  }).join('');
+  $('#main').innerHTML =
+    '<section class="mapwrap"><div class="mapcard">' +
+      '<div class="maphead"><p class="mapkicker">🗺️ @twoai_mom · 영어영상 레벨 지도</p>' +
+      '<h3>우리 아이 영어, 어디서 시작할까요?</h3>' +
+      '<p class="mapsub">칩을 탭하면 <b>한 줄 팁</b>과 <b>바로 재생</b>할 공식 영상이 열려요</p></div>' +
+      '<div class="mapaxis top"><span class="axlab">' + esc(LM.axes.y) + '</span></div>' +
+      '<div class="mapplot" id="mapplot"><svg class="mapsvg" viewBox="0 0 ' + LM.plot.w + ' ' + LM.plot.h + '" preserveAspectRatio="none" aria-hidden="true">' + mapBandsSVG() + '</svg>' + lvLabels + chips + '</div>' +
+      '<div class="mapaxis bot"><span class="axlab">' + esc(LM.axes.x) + '</span></div>' +
+    '</div></section>' +
+    '<section class="sec"><div class="sechead"><span class="bar"></span><h2>네 단계, 이렇게 달라요</h2></div><div class="lvlegend">' + legend + '</div></section>' +
+    '<section class="sec"><div class="sechead"><span class="bar"></span><h2>우리 앱에 더 있는 시리즈</h2><span class="cnt">' + extras.length + '개</span></div>' +
+      '<p class="secdesc">지도 22선 밖에 투아이 영어영상에만 더 담은 시리즈예요. 눌러서 바로 재생!</p>' + extraGroups + '</section>' +
+    '<p class="mapcredit">🫶 이 레벨 지도는 인스타그램 <b>@whodadakmon</b> 님의 4단계 ‘영어 영상 레벨 지도’를 바탕으로, 투아이맘이 시리즈 배치·설명·공식 영상 링크를 다시 정리한 거예요.</p>';
+}
+
+/* ---------- series sheet (tap a map chip / extra chip) ---------- */
+function epRowHTML(v){
+  const isFav = favs.includes(v.vid);
+  const meta = [v.dur || '', v.views ? '조회 ' + v.views : '', v.seasonal ? v.seasonal + ' 한정' : '', v.note || ''].filter(Boolean).join(' · ');
+  const thumb = '<span class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="92" height="52">' +
+    (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '') +
+    '<span class="vplay"><span>' + (v.embed ? '▶' : '↗') + '</span></span></span>';
+  return '<button type="button" class="eprow" data-ep="' + esc(v.vid) + '">' + thumb +
+    '<span class="vmeta"><span class="vt">' + esc(v.title) + '</span>' + (meta ? '<span class="vs">' + esc(meta) + '</span>' : '') + '</span>' +
+    '<span class="heart" data-fav="' + esc(v.vid) + '" aria-pressed="' + isFav + '" aria-label="즐겨찾기">' + (isFav ? '♥' : '♡') + '</span></button>';
+}
+
+function openSeries(sid){
+  const s = SMAP.get(String(sid)); if (!s) return;
+  sCurrent = { s: s, vid: null };
+  const lv = lvOf(s);
+  $('#ssheetKicker').textContent = '레벨 ' + s.level + ' · ' + lv.title + (s.tab === 'bedtime' ? ' · 🌙 베드타임' : '');
+  $('#ssheetTitle').textContent = s.name + (s.nameKr ? ' · ' + s.nameKr : '');
+  $('#ssheetMeta').textContent = [s.age, s.videos.length ? '영상 ' + s.videos.length + '편' : '영상 없음 · 안내 카드', s.usage || ''].filter(Boolean).join(' · ');
+  $('#ssheetBadges').innerHTML = '<span class="lvb" style="background:' + lv.color + '">레벨 ' + s.level + ' · ' + esc(lv.short) + '</span>' +
+    '<span class="badge ' + s.stim + '">' + esc(s.stimLabel) + '</span>' +
+    (s.topic ? '<span class="tag">' + esc(s.topic) + '</span>' : '');
+  $('#ssheetTip').innerHTML = '<b>한 줄 엄마 팁</b>' + esc(s.levelTip || s.why || '');
+  const vids = s.videos || [];
+  const openBtn = $('#ssheetOpen');
+  if (!vids.length) {
+    splayer.style.display = 'none'; openBtn.style.display = 'none';
+    $('#ssheetHint').hidden = true;
+    $('#ssheetEps').innerHTML = '<div class="epnone">📺 공식 영어 유튜브 영상이 없어요.<br>' + esc(s.why || '') + '</div>';
+  } else {
+    splayer.style.display = ''; openBtn.style.display = ''; $('#ssheetHint').hidden = false;
+    $('#ssheetEps').innerHTML = '<p class="eplabel">바로 재생할 에피소드 · 눌러서 바꿔 보기</p>' + vids.map(v => epRowHTML(v)).join('');
+    const first = vids.filter(v => v.embed)[0] || vids[0];
+    playSeriesVideo(first, s);
+  }
+  const extra = [];
+  if (s.cautions) extra.push('<b>주의</b> · ' + esc(s.cautions));
+  if (s.external) extra.push('<b>새 창</b> · 약관상 페이지 안에서 재생할 수 없어 새 창으로 열려요.');
+  const sxt = $('#ssheetExtra');
+  if (extra.length) { sxt.hidden = false; sxt.innerHTML = extra.join('<br>'); } else { sxt.hidden = true; sxt.innerHTML = ''; }
+  const gt = $('#ssheetGoto');
+  gt.hidden = !s.tab; gt.dataset.gotoSeries = s.id;
+  ssheet.classList.add('on'); ssheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const panel = ssheet.querySelector('.sheet-panel'); if (panel) panel.scrollTop = 0;
+}
+
+function playSeriesVideo(v, s){
+  if (!sCurrent && s) sCurrent = { s: s, vid: null };
+  if (!sCurrent) return;
+  sCurrent.vid = v.vid;
+  if (v.embed) {
+    splayer.innerHTML = '<iframe src="' + esc(embedOf(v)) + '" title="' + esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>';
+  } else {
+    splayer.innerHTML = '<div class="ph"><span class="big">↗</span>이 영상은 페이지 안에서 재생할 수 없어요.<br>아래 버튼으로 유튜브에서 열어 주세요.</div>';
+  }
+  $('#ssheetOpen').href = watchOf(v);
+  $$('#ssheetEps .eprow').forEach(r => r.classList.toggle('on', r.dataset.ep === v.vid));
+  pushRecent(v, sCurrent.s);
+}
+
+function gotoSeries(sid){
+  const s = SMAP.get(String(sid)); if (!s) return;
+  closeSheet();
+  tab = s.tab; topic = 'all'; favOnly = false; render();
+  const el = document.getElementById('ser-' + s.id);
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
 }
 
 /* ---------- start ---------- */

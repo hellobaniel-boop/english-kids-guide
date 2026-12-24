@@ -89,8 +89,8 @@
         {"text": "Cow", "emoji": "🐄"},
         {"text": "Pig", "emoji": "🐖"},
         {"text": "Duck", "emoji": "🦆"},
-        {"text": "Sheep", "emoji": "🐑"},
-        {"text": "Horse", "emoji": "🐴"}
+        {"text": "Dog", "emoji": "🐶"},
+        {"text": "Frog", "emoji": "🐸"}
       ],
       "sayit": [
         {"text": "Moo!", "emoji": "🐄"},
@@ -159,15 +159,15 @@
       "videoTitle": "If You're Happy",
       "words": [
         {"text": "Happy", "emoji": "😊"},
-        {"text": "Clap", "emoji": "👏"},
-        {"text": "Stomp", "emoji": "🦶"},
-        {"text": "Feet", "emoji": "👣"},
-        {"text": "Hooray", "emoji": "📣"}
+        {"text": "Angry", "emoji": "😠"},
+        {"text": "Scared", "emoji": "😨"},
+        {"text": "Sleepy", "emoji": "😴"},
+        {"text": "Clap", "emoji": "👏"}
       ],
       "sayit": [
         {"text": "If you're happy!", "emoji": "😊"},
         {"text": "Clap your hands!", "emoji": "👏"},
-        {"text": "Shout hooray!", "emoji": "📣"}
+        {"text": "Oh no!", "emoji": "😨"}
       ]
     },
     {
@@ -195,15 +195,15 @@
       "videoTitle": "B.I.N.G.O",
       "words": [
         {"text": "Dog", "emoji": "🐶"},
+        {"text": "Puppy", "emoji": "🐕"},
         {"text": "Farmer", "emoji": "👨‍🌾"},
         {"text": "Farm", "emoji": "🏡"},
-        {"text": "Paw", "emoji": "🐾"},
-        {"text": "Clap", "emoji": "👏"}
+        {"text": "Paw", "emoji": "🐾"}
       ],
       "sayit": [
         {"text": "B-I-N-G-O!", "emoji": "🐶"},
-        {"text": "Clap your hands!", "emoji": "👏"},
-        {"text": "Bingo was his name-o!", "emoji": "🎵"}
+        {"text": "Bingo was his name-o!", "emoji": "🎵"},
+        {"text": "Woof, woof!", "emoji": "🐶"}
       ]
     },
     {
@@ -213,10 +213,10 @@
       "videoTitle": "Fruits and Vegetables Song",
       "words": [
         {"text": "Apple", "emoji": "🍎"},
-        {"text": "Banana", "emoji": "🍌"},
         {"text": "Grapes", "emoji": "🍇"},
+        {"text": "Banana", "emoji": "🍌"},
         {"text": "Orange", "emoji": "🍊"},
-        {"text": "Broccoli", "emoji": "🥦"}
+        {"text": "Teddy", "emoji": "🧸"}
       ],
       "sayit": [
         {"text": "Yum, yum, yum!", "emoji": "😋"},

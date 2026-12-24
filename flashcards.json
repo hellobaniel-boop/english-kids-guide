@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "version": 1,
+    "created": "2026-12-25",
+    "phase": "1차 · 인기순 1단계 대표 4시리즈 12편",
+    "wordsPerDeck": 5,
+    "sayitPerDeck": "2~3",
+    "rule": "그림(이모지) + 영어 단어/짧은 표현만. 한글 해석·번역 0건. TTS en-US."
+  },
+  "decks": [
+    {
+      "vid": "9UasekNr8KI",
+      "seriesId": 1,
+      "series": "Super Simple Songs",
+      "videoTitle": "The Wheels On The Bus",
+      "words": [
+        {"text": "Bus", "emoji": "🚌"},
+        {"text": "Wheel", "emoji": "🛞"},
+        {"text": "Door", "emoji": "🚪"},
+        {"text": "Horn", "emoji": "📯"},
+        {"text": "Baby", "emoji": "👶"}
+      ],
+      "sayit": [
+        {"text": "Round and round!", "emoji": "🔄"},
+        {"text": "Beep, beep, beep!", "emoji": "📯"},
+        {"text": "Open and shut!", "emoji": "🚪"}
+      ]
+    },
+    {
+      "vid": "fPMjnlTEZwU",
+      "seriesId": 1,
+      "series": "Super Simple Songs",
+      "videoTitle": "Walking Walking (feat. Noodle & Pals)",
+      "words": [
+        {"text": "Walk", "emoji": "🚶"},
+        {"text": "Hop", "emoji": "🐰"},
+        {"text": "Run", "emoji": "🏃"},
+        {"text": "Jump", "emoji": "🦘"},
+        {"text": "Swim", "emoji": "🏊"}
+      ],
+      "sayit": [
+        {"text": "Walking, walking!", "emoji": "🚶"},
+        {"text": "Now let's stop!", "emoji": "✋"},
+        {"text": "Jump, jump, jump!", "emoji": "🦘"}
+      ]
+    },
+    {
+      "vid": "yCjJyiqpAuU",
+      "seriesId": 1,
+      "series": "Super Simple Songs",
+      "videoTitle": "Twinkle Twinkle Little Star",
+      "words": [
+        {"text": "Star", "emoji": "⭐️"},
+        {"text": "Sky", "emoji": "🌌"},
+        {"text": "Diamond", "emoji": "💎"},
+        {"text": "Light", "emoji": "✨"},
+        {"text": "Night", "emoji": "🌙"}
+      ],
+      "sayit": [
+        {"text": "Twinkle, twinkle!", "emoji": "✨"},
+        {"text": "Up above!", "emoji": "⬆️"},
+        {"text": "Like a diamond!", "emoji": "💎"}
+      ]
+    },
+    {
+      "vid": "zwL2o4jZxbc",
+      "seriesId": 3,
+      "series": "Ms Rachel",
+      "videoTitle": "Baby's First Words",
+      "words": [
+        {"text": "Mama", "emoji": "👩"},
+        {"text": "Dada", "emoji": "👨"},
+        {"text": "Ball", "emoji": "⚽"},
+        {"text": "Book", "emoji": "📖"},
+        {"text": "Baby", "emoji": "👶"}
+      ],
+      "sayit": [
+        {"text": "Hi, baby!", "emoji": "👋"},
+        {"text": "All done!", "emoji": "🙌"},
+        {"text": "Uh-oh!", "emoji": "😮"}
+      ]
+    },
+    {
+      "vid": "UM83ZG2hvTM",
+      "seriesId": 3,
+      "series": "Ms Rachel",
+      "videoTitle": "Old MacDonald Had a Farm (animal sounds)",
+      "words": [
+        {"text": "Cow", "emoji": "🐄"},
+        {"text": "Pig", "emoji": "🐖"},
+        {"text": "Duck", "emoji": "🦆"},
+        {"text": "Sheep", "emoji": "🐑"},
+        {"text": "Horse", "emoji": "🐴"}
+      ],
+      "sayit": [
+        {"text": "Moo!", "emoji": "🐄"},
+        {"text": "Quack, quack!", "emoji": "🦆"},
+        {"text": "Ee-i-ee-i-oh!", "emoji": "🎵"}
+      ]
+    },
+    {
+      "vid": "0ETr_5NhX5Q",
+      "seriesId": 3,
+      "series": "Ms Rachel",
+      "videoTitle": "Open Shut Them Song with Action",
+      "words": [
+        {"text": "Open", "emoji": "👐"},
+        {"text": "Shut", "emoji": "✊"},
+        {"text": "Clap", "emoji": "👏"},
+        {"text": "Nose", "emoji": "👃"},
+        {"text": "Toes", "emoji": "🦶"}
+      ],
+      "sayit": [
+        {"text": "Open, shut them!", "emoji": "👐"},
+        {"text": "Clap, clap, clap!", "emoji": "👏"},
+        {"text": "Big and small!", "emoji": "🐘🐭"}
+      ]
+    },
+    {
+      "vid": "pEx5entLOFQ",
+      "seriesId": 2,
+      "series": "Noodle & Pals",
+      "videoTitle": "This Is The Way | Daily Routines",
+      "words": [
+        {"text": "Wash", "emoji": "🧼"},
+        {"text": "Comb", "emoji": "💇"},
+        {"text": "Brush", "emoji": "🪥"},
+        {"text": "Dress", "emoji": "👕"},
+        {"text": "School", "emoji": "🏫"}
+      ],
+      "sayit": [
+        {"text": "Wash our face!", "emoji": "🧼"},
+        {"text": "Brush our teeth!", "emoji": "🪥"},
+        {"text": "Early in the morning!", "emoji": "🌅"}
+      ]
+    },
+    {
+      "vid": "34P24YLCRhM",
+      "seriesId": 2,
+      "series": "Noodle & Pals",
+      "videoTitle": "Are You Hungry? Part 2",
+      "words": [
+        {"text": "Rice", "emoji": "🍚"},
+        {"text": "Eggs", "emoji": "🍳"},
+        {"text": "Cheese", "emoji": "🧀"},
+        {"text": "Pizza", "emoji": "🍕"},
+        {"text": "Hungry", "emoji": "🍽️"}
+      ],
+      "sayit": [
+        {"text": "Are you hungry?", "emoji": "🍽️"},
+        {"text": "Yes, I am!", "emoji": "🙌"},
+        {"text": "I'm full!", "emoji": "😋"}
+      ]
+    },
+    {
+      "vid": "wqvQAcloTRQ",
+      "seriesId": 2,
+      "series": "Noodle & Pals",
+      "videoTitle": "If You're Happy",
+      "words": [
+        {"text": "Happy", "emoji": "😊"},
+        {"text": "Clap", "emoji": "👏"},
+        {"text": "Stomp", "emoji": "🦶"},
+        {"text": "Feet", "emoji": "👣"},
+        {"text": "Hooray", "emoji": "📣"}
+      ],
+      "sayit": [
+        {"text": "If you're happy!", "emoji": "😊"},
+        {"text": "Clap your hands!", "emoji": "👏"},
+        {"text": "Shout hooray!", "emoji": "📣"}
+      ]
+    },
+    {
+      "vid": "WRVsOCh907o",
+      "seriesId": 5,
+      "series": "Cocomelon",
+      "videoTitle": "Bath Song",
+      "words": [
+        {"text": "Bath", "emoji": "🛁"},
+        {"text": "Bubbles", "emoji": "🫧"},
+        {"text": "Soap", "emoji": "🧼"},
+        {"text": "Wash", "emoji": "🚿"},
+        {"text": "Toes", "emoji": "🦶"}
+      ],
+      "sayit": [
+        {"text": "Scrub, scrub, scrub!", "emoji": "🧼"},
+        {"text": "Wash my hair!", "emoji": "🚿"},
+        {"text": "All clean!", "emoji": "✨"}
+      ]
+    },
+    {
+      "vid": "PJpnQ4B9HLE",
+      "seriesId": 5,
+      "series": "Cocomelon",
+      "videoTitle": "B.I.N.G.O",
+      "words": [
+        {"text": "Dog", "emoji": "🐶"},
+        {"text": "Farmer", "emoji": "👨‍🌾"},
+        {"text": "Farm", "emoji": "🏡"},
+        {"text": "Paw", "emoji": "🐾"},
+        {"text": "Clap", "emoji": "👏"}
+      ],
+      "sayit": [
+        {"text": "B-I-N-G-O!", "emoji": "🐶"},
+        {"text": "Clap your hands!", "emoji": "👏"},
+        {"text": "Bingo was his name-o!", "emoji": "🎵"}
+      ]
+    },
+    {
+      "vid": "j86yN2bOiBQ",
+      "seriesId": 5,
+      "series": "Cocomelon",
+      "videoTitle": "Fruits and Vegetables Song",
+      "words": [
+        {"text": "Apple", "emoji": "🍎"},
+        {"text": "Banana", "emoji": "🍌"},
+        {"text": "Grapes", "emoji": "🍇"},
+        {"text": "Orange", "emoji": "🍊"},
+        {"text": "Broccoli", "emoji": "🥦"}
+      ],
+      "sayit": [
+        {"text": "Yum, yum, yum!", "emoji": "😋"},
+        {"text": "I want to eat!", "emoji": "🍽️"},
+        {"text": "Good for you!", "emoji": "💪"}
+      ]
+    }
+  ]
+}

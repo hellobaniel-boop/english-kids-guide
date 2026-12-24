@@ -32,7 +32,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--cream); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Liberation Sans","Noto Sans CJK KR",sans-serif;
   font-size:15px; line-height:1.6; letter-spacing:-.012em;
   padding-bottom:calc(30px + env(safe-area-inset-bottom));
   overflow-x:hidden;
@@ -403,6 +403,157 @@ body{
   padding:11px; font:inherit; font-size:12.6px; font-weight:800; color:#1E3D2E; cursor:pointer;
 }
 .goback[hidden]{display:none}
+/* ---------- flashcards (2026-12-25) ---------- */
+.herocards{
+  display:flex; align-items:center; gap:8px; width:100%; margin-top:9px;
+  background:#F6DA7F; color:#1E3D2E; border:none; border-radius:14px; padding:12px 14px;
+  font:inherit; font-size:13.4px; font-weight:800; letter-spacing:-.02em; text-align:left; cursor:pointer;
+  box-shadow:0 6px 16px rgba(156,116,32,.18);
+}
+.herocards .ar{margin-left:auto; opacity:.85; font-size:12px; flex:none}
+.vitem{display:flex; flex-direction:column}
+.cardbar{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;
+  margin-top:6px; min-height:44px; padding:6px 12px; cursor:pointer;
+  background:#FCF6E8; border:1.5px solid #1E3D2E; border-radius:13px; color:#1E3D2E;
+  font:inherit; font-size:12.6px; font-weight:800; letter-spacing:-.01em;
+  box-shadow:0 2px 8px rgba(30,61,46,.08);
+}
+.cardbar .cf{display:inline-flex; align-items:center; gap:6px}
+.cardbar .em{font-size:16px; line-height:1}
+.cardbar .cn{font-size:10.6px; font-weight:800; color:rgba(30,61,46,.62); letter-spacing:0}
+.cardbar:active{transform:scale(.99); background:#F6DA7F}
+.cstrip{margin-top:14px; scroll-margin-top:76px}
+.crow{display:flex; gap:9px; overflow-x:auto; padding:2px 16px 8px; margin:0 -16px; scrollbar-width:none}
+.crow::-webkit-scrollbar{display:none}
+.cdeckchip{
+  flex:none; width:132px; text-align:left; border:1px solid rgba(30,61,46,.16); border-radius:16px;
+  background:#FCF6E8; padding:10px 11px 9px; cursor:pointer; font:inherit; color:#1E3D2E;
+  box-shadow:0 3px 10px rgba(30,61,46,.08); display:flex; flex-direction:column; gap:3px; min-height:118px;
+}
+.cdeckchip:active{transform:scale(.97)}
+.cdeckchip .cem{font-size:30px; line-height:1.1}
+.cdeckchip .ct{font-size:11.8px; font-weight:800; line-height:1.3; letter-spacing:-.02em}
+.cdeckchip .cs{font-size:9.8px; font-weight:700; color:rgba(30,61,46,.62); line-height:1.3}
+.cdeckchip .cn{font-size:9.6px; font-weight:800; color:#9C7420; margin-top:auto; padding-top:5px}
+/* full-screen flashcard deck */
+.cdeck{
+  position:fixed; inset:0; z-index:200; display:none;
+  background:
+    radial-gradient(120% 70% at 100% 0%, #FBE8C9 0%, rgba(251,232,201,0) 60%),
+    radial-gradient(110% 60% at 0% 10%, #E9F0E3 0%, rgba(233,240,227,0) 58%),
+    #FCF6E8;
+}
+.cdeck.on{display:flex; flex-direction:column}
+.cdeck-in{
+  width:100%; max-width:540px; margin:0 auto; flex:1; min-height:0;
+  display:flex; flex-direction:column;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+}
+.cd-top{display:flex; align-items:center; gap:10px}
+.cd-close{
+  width:44px; height:44px; border-radius:50%; border:none; background:#fff; color:#1E3D2E;
+  font:inherit; font-size:17px; font-weight:800; cursor:pointer; box-shadow:0 2px 10px rgba(30,61,46,.12);
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.cd-prog{margin:0 auto; font-size:22px; font-weight:900; color:#1E3D2E; letter-spacing:.01em; font-variant-numeric:tabular-nums}
+.cd-prog span{opacity:.38}
+.cd-sp{width:44px; height:44px; flex:none}
+.cd-modes{display:flex; gap:4px; background:rgba(30,61,46,.09); border-radius:999px; padding:4px; margin:12px auto 0; width:min(100%, 320px)}
+.cd-mode{
+  flex:1; appearance:none; border:none; background:transparent; font:inherit; font-size:15px; font-weight:800;
+  color:rgba(30,61,46,.62); padding:9px 10px; border-radius:999px; cursor:pointer; min-height:44px;
+}
+.cd-mode[aria-selected="true"]{background:#1E3D2E; color:#FCF6E8; box-shadow:0 3px 10px rgba(30,61,46,.25)}
+.cd-mode[hidden]{display:none}
+.cd-stage{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; position:relative; padding:14px 0 8px}
+.cd-card{
+  position:relative; width:100%; max-width:460px; height:100%; max-height:540px; min-height:280px;
+  background:#FFFDF8; border:3px solid #1E3D2E; border-radius:34px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; user-select:none; -webkit-user-select:none; overflow:hidden;
+  box-shadow:0 14px 40px rgba(30,61,46,.15), 0 0 0 8px rgba(246,218,127,.38);
+  transition:box-shadow .2s;
+}
+.cd-card[hidden]{display:none}
+.cd-card::after{content:""; position:absolute; left:0; right:0; bottom:0; height:16px; background:#F6DA7F}
+.cd-card.tap{animation:cd-pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cd-pop{0%{transform:scale(1)}35%{transform:scale(1.045) rotate(-1deg)}70%{transform:scale(.985)}100%{transform:scale(1)}}
+.cd-card.ring{box-shadow:0 14px 40px rgba(30,61,46,.15), 0 0 0 12px rgba(246,218,127,.95)}
+.cd-hint{position:absolute; top:16px; left:0; right:0; text-align:center; font-size:12px; font-weight:800; color:rgba(30,61,46,.42); letter-spacing:.02em}
+.cd-ill{font-size:clamp(120px, 34vw, 190px); line-height:1.02; filter:drop-shadow(0 8px 12px rgba(30,61,46,.14))}
+.cd-text{
+  margin-top:10px; padding:0 14px 12px; font-size:clamp(52px, 17.5vw, 96px); font-weight:900;
+  color:#1E3D2E; letter-spacing:-.035em; line-height:1.05; text-align:center; word-break:keep-all;
+}
+.cd-card[data-long="1"] .cd-text{font-size:clamp(32px, 10vw, 60px)}
+.cd-card[data-long="2"] .cd-text{font-size:clamp(24px, 7.6vw, 46px)}
+.cd-timer{position:absolute; inset:0; display:none; align-items:center; justify-content:center; pointer-events:none}
+.cd-timer.on{display:flex}
+.cd-timer .disc{
+  width:120px; height:120px; border-radius:50%; background:rgba(30,61,46,.93); color:#F6DA7F;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  box-shadow:0 12px 34px rgba(0,0,0,.28); border:5px solid rgba(246,218,127,.85);
+}
+.cd-timer .disc span{font-size:54px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums}
+.cd-timer .disc small{font-size:11.5px; font-weight:800; letter-spacing:.05em; color:#FCF6E8; opacity:.9; margin-top:2px}
+.cd-timer .disc.tick{animation:cd-tick .5s ease-out}
+@keyframes cd-tick{from{transform:scale(1.18)}to{transform:scale(1)}}
+.cd-burst{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.cd-burst span{position:absolute; font-size:28px; animation:cd-float 1s ease-out forwards}
+@keyframes cd-float{0%{opacity:0; transform:translateY(14px) scale(.5)}25%{opacity:1}100%{opacity:0; transform:translateY(-80px) scale(1.4) rotate(12deg)}}
+.cd-done{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px}
+.cd-done[hidden]{display:none}
+.cd-stars{display:flex; gap:8px; font-size:46px; line-height:1}
+.cd-stars span{display:inline-block; animation:cd-star 1.25s ease-in-out infinite}
+.cd-stars span:nth-child(2){animation-delay:.14s}
+.cd-stars span:nth-child(3){animation-delay:.28s}
+.cd-stars span:nth-child(4){animation-delay:.42s}
+.cd-stars span:nth-child(5){animation-delay:.56s}
+@keyframes cd-star{0%,100%{transform:translateY(0) scale(1) rotate(0)}50%{transform:translateY(-12px) scale(1.14) rotate(6deg)}}
+.cd-done-t{margin-top:16px; font-size:46px; font-weight:900; color:#1E3D2E; letter-spacing:-.035em; line-height:1.1}
+.cd-done-sub{margin-top:6px; font-size:13.5px; font-weight:800; color:rgba(30,61,46,.58)}
+.cd-done-btns{display:flex; flex-direction:column; gap:10px; width:min(100%, 340px); margin-top:22px}
+.cd-watch{height:62px; border-radius:20px; border:none; background:#1E3D2E; color:#FCF6E8; font:inherit; font-size:18.5px; font-weight:900; cursor:pointer; box-shadow:0 6px 18px rgba(30,61,46,.28)}
+.cd-again{height:56px; border-radius:20px; border:2px solid rgba(30,61,46,.22); background:#fff; color:#1E3D2E; font:inherit; font-size:17px; font-weight:900; cursor:pointer}
+.cd-switch{appearance:none; border:none; background:transparent; font:inherit; font-size:15px; font-weight:800; color:#1E3D2E; text-decoration:underline; cursor:pointer; margin-top:10px; padding:8px; min-height:44px}
+.cd-switch[hidden]{display:none}
+.cd-dots{display:flex; justify-content:center; gap:6px; padding:10px 0 4px; min-height:22px}
+.cd-dots .dot{width:8px; height:8px; border-radius:50%; background:rgba(30,61,46,.18); transition:.2s}
+.cd-dots .dot.on{background:#1E3D2E}
+.cd-dots .dot.now{width:22px; border-radius:999px; background:#F6DA7F; box-shadow:0 0 0 1.5px rgba(30,61,46,.35) inset}
+.cd-ctl{display:flex; align-items:center; gap:8px; margin-top:4px}
+.cd-ctl[hidden]{display:none}
+.cd-nav{
+  flex:none; width:58px; height:64px; border-radius:20px; border:none; background:#fff; color:#1E3D2E;
+  font:inherit; font-size:30px; font-weight:900; cursor:pointer; line-height:1;
+  box-shadow:0 4px 14px rgba(30,61,46,.12); display:flex; align-items:center; justify-content:center;
+}
+.cd-nav:disabled{opacity:.3; cursor:default}
+.cd-listen{
+  flex:1; min-width:0; height:64px; border-radius:20px; border:none; background:#1E3D2E; color:#FCF6E8;
+  font:inherit; font-size:18px; font-weight:900; letter-spacing:-.01em; cursor:pointer;
+  box-shadow:0 6px 18px rgba(30,61,46,.28); display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.cd-listen:active{transform:scale(.97)}
+.cd-five{
+  flex:none; width:86px; height:64px; border-radius:20px; border:none; background:#F6DA7F; color:#1E3D2E;
+  font:inherit; font-size:16.5px; font-weight:900; cursor:pointer; box-shadow:0 4px 14px rgba(156,116,32,.2);
+}
+.cd-five.on{background:#1E3D2E; color:#F6DA7F}
+@media (min-width:760px){
+  .cdeck-in{max-width:800px; padding-top:26px}
+  .cd-card{max-width:700px; max-height:480px; border-radius:42px}
+  .cd-ill{font-size:clamp(160px, 21vw, 240px)}
+  .cd-text{font-size:clamp(70px, 8.6vw, 120px)}
+  .cd-card[data-long="1"] .cd-text{font-size:clamp(46px, 5.6vw, 76px)}
+  .cd-card[data-long="2"] .cd-text{font-size:clamp(36px, 4.4vw, 58px)}
+  .cd-nav{width:72px; height:72px; font-size:34px}
+  .cd-listen{height:72px; font-size:21px}
+  .cd-five{width:104px; height:72px; font-size:18px}
+  .cd-mode{font-size:16.5px}
+  .cd-done-t{font-size:58px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 </style>
 </head>
@@ -423,6 +574,7 @@ body{
 
     <div class="stats" id="stats"></div>
     <button class="heromap" id="heroMapBtn" type="button" data-goto-tab="map"><span>🗺️</span>레벨 지도로 우리 아이 시작점 찾기<span class="ar">→</span></button>
+    <button class="herocards" id="heroCardsBtn" type="button" data-goto-cards="1"><span>🎴</span>Cards · Flashcard Play<span class="ar">→</span></button>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="단계 탭" id="tabs"></nav>
@@ -486,6 +638,46 @@ body{
   </div>
 </div>
 
+<div class="cdeck" id="cdeck" aria-hidden="true">
+  <div class="cdeck-in" role="dialog" aria-modal="true" aria-label="Cards">
+    <div class="cd-top">
+      <button class="cd-close" id="cdClose" type="button" aria-label="Close">✕</button>
+      <div class="cd-prog" id="cdProg">1<span>/5</span></div>
+      <span class="cd-sp" aria-hidden="true"></span>
+    </div>
+    <div class="cd-modes" role="tablist" aria-label="Card mode">
+      <button class="cd-mode" type="button" role="tab" data-cmode="words" aria-selected="true">Words</button>
+      <button class="cd-mode" type="button" role="tab" data-cmode="sayit" aria-selected="false">Say It</button>
+    </div>
+    <div class="cd-stage">
+      <div class="cd-card" id="cdCard" role="button" tabindex="0" aria-live="polite">
+        <span class="cd-hint">Tap to listen 🔊</span>
+        <div class="cd-ill" id="cdIll">🚌</div>
+        <div class="cd-text" id="cdText">Bus</div>
+      </div>
+      <div class="cd-timer" id="cdTimer" aria-hidden="true"><div class="disc"><span id="cdTimerNum">5</span><small>Say it!</small></div></div>
+      <div class="cd-burst" id="cdBurst" aria-hidden="true"></div>
+      <div class="cd-done" id="cdDone" hidden>
+        <div class="cd-stars" aria-hidden="true"><span>⭐️</span><span>👏</span><span>🎉</span><span>⭐️</span><span>👏</span></div>
+        <div class="cd-done-t">Great job!</div>
+        <div class="cd-done-sub" id="cdDoneSub"></div>
+        <div class="cd-done-btns">
+          <button class="cd-watch" id="cdWatch" type="button">🔁 Watch Again</button>
+          <button class="cd-again" id="cdAgain" type="button">↻ Again</button>
+        </div>
+        <button class="cd-switch" id="cdSwitch" type="button" hidden>Say It →</button>
+      </div>
+    </div>
+    <div class="cd-dots" id="cdDots"></div>
+    <div class="cd-ctl" id="cdCtl">
+      <button class="cd-nav" id="cdPrev" type="button" aria-label="Back">‹</button>
+      <button class="cd-listen" id="cdListen" type="button">🔊 Listen</button>
+      <button class="cd-five" id="cdFive" type="button">▶ 5s</button>
+      <button class="cd-nav" id="cdNext" type="button" aria-label="Next">›</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const DATA = __DATA__;
 const STATS = __STATS__;
@@ -532,6 +724,8 @@ DATA.series.forEach(s => s.videos.forEach(v => { VINDEX.set(v.vid, {v, s}); ALL.
 DATA.ort.videos.forEach(v => { if (!VINDEX.has(v.vid)) VINDEX.set(v.vid, {v, s: {id:'ort', name:'ORT 옥스포드 스토리텔러', tab:'stage3', topic:'', stim:'mid', stimLabel:'', age:'', why:''}}); });
 function seriesOf(vid){ return VINDEX.get(vid); }
 const SMAP = new Map(DATA.series.map(s => [String(s.id), s]));
+const CARDS = DATA.flashcards || {};
+const CARD_ORDER = DATA.cardsOrder || [];
 const LM = DATA.levelMap || null;
 const LV = LM ? LM.levels : [];
 function lvOf(s){ return LV[Math.max(0, Math.min(LV.length - 1, (s.level || 1) - 1))] || { n: s.level || 1, title: '', short: '', desc: '', color: '#F6DA7F' }; }
@@ -605,11 +799,13 @@ function videoRow(v, opts){
     '<span class="vmeta"><span class="vt">' + esc(v.title) + '</span>' +
       (meta.length ? '<span class="vs">' + esc(meta.join(' · ')) + '</span>' : '') + '</span>';
   const heart = '<button class="heart" data-fav="' + esc(v.vid) + '" aria-pressed="' + isFav + '" aria-label="즐겨찾기">' + (isFav ? '♥' : '♡') + '</button>';
+  const cdeck = CARDS[v.vid];
+  const cbar = cdeck ? '<button class="cardbar" type="button" data-cards="' + esc(v.vid) + '" aria-label="Cards: ' + esc(v.title) + '"><span class="cf"><span class="em">🎴</span>Cards</span><span class="cn">' + (cdeck.words.length + cdeck.sayit.length) + ' cards →</span></button>' : '';
   if (!v.embed) {
-    return '<div class="vrow"><a class="vlink" href="' + esc(watchOf(v)) + '" target="_blank" rel="noopener" aria-label="' + esc(v.title) + ' (새 창)">' +
-      body + '<span class="newtab">새 창</span></a>' + heart + '</div>';
+    return '<div class="vitem"><div class="vrow"><a class="vlink" href="' + esc(watchOf(v)) + '" target="_blank" rel="noopener" aria-label="' + esc(v.title) + ' (새 창)">' +
+      body + '<span class="newtab">새 창</span></a>' + heart + '</div>' + cbar + '</div>';
   }
-  return '<div class="vrow" role="button" tabindex="0" data-vid="' + esc(v.vid) + '" aria-label="' + esc(v.title) + '">' + body + heart + '</div>';
+  return '<div class="vitem"><div class="vrow" role="button" tabindex="0" data-vid="' + esc(v.vid) + '" aria-label="' + esc(v.title) + '">' + body + heart + '</div>' + cbar + '</div>';
 }
 
 function cardHTML(s){
@@ -656,7 +852,7 @@ function favSection(){
     return '<div class="empty"><span class="e1">🤍</span>아직 즐겨찾기한 영상이 없어요.<br>카드 오른쪽 <b>♡</b>를 눌러 두면 여기에 모여요.</div>';
   }
   const rows = favs.map(vid => { const hit = VINDEX.get(vid); return hit ? videoRow(hit.v, { seriesName: hit.s.name }) : ''; }).filter(Boolean).join('');
-  return '<div class="cards">' + rows + '</div>';
+  return '<div class="vlist" style="margin:0 16px">' + rows + '</div>';
 }
 
 function ortSection(){
@@ -703,6 +899,23 @@ function recentSection(){
     }).join('') + '</div></section>';
 }
 
+function cardsSection(){
+  if (!CARD_ORDER.length) return '';
+  const items = CARD_ORDER.map(vid => {
+    const d = CARDS[vid]; if (!d) return '';
+    const short = d.videoTitle.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*\|.*$/, '');
+    return '<button type="button" class="cdeckchip" data-cards="' + esc(vid) + '" aria-label="Cards: ' + esc(d.videoTitle) + '">' +
+      '<span class="cem">' + esc(d.words[0].emoji) + '</span>' +
+      '<span class="ct">' + esc(short) + '</span>' +
+      '<span class="cs">' + esc(d.series) + '</span>' +
+      '<span class="cn">' + (d.words.length + d.sayit.length) + ' cards</span></button>';
+  }).join('');
+  return '<section class="sec cstrip" id="cardsStrip">' +
+    '<div class="sechead"><span class="bar"></span><h2>🎴 Cards</h2><span class="cnt">' + CARD_ORDER.length + ' sets</span></div>' +
+    '<p class="secdesc">큰 그림 + 영어 단어만 담은 통문자 카드예요. 카드를 톡 누르면 북미 발음으로 읽어 주고, <b>Listen</b>으로 다시 듣고 <b>▶ 5s</b>로 따라 말해요. 한글 해석은 넣지 않았어요.</p>' +
+    '<div class="crow">' + items + '</div></section>';
+}
+
 function render(){
   const tm = tabMeta(tab);
   $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'));
@@ -716,6 +929,7 @@ function render(){
   let h = '<section class="th"><h2><span class="em">' + tm.emoji + '</span><span class="num">' + tm.label + '</span></h2>' +
     '<p>' + esc(tm.desc) + '</p><span class="tip">💡 ' + esc(tm.note) + '</span></section>' +
     '<div class="tools"><div class="chips" id="chips">' + chipsHTML(tab) + '</div></div>';
+  if (tab === 'stage1' && !favOnly && topic === 'all') h += cardsSection();
 
   if (favOnly) {
     h += '<p class="result-note">즐겨찾기 ' + favs.length + '편 · 이 기기에만 저장돼요</p>' + favSection();
@@ -737,6 +951,10 @@ function render(){
 document.addEventListener('click', (e) => {
   const hb = e.target.closest('[data-fav]');
   if (hb) { e.stopPropagation(); toggleFav(hb.dataset.fav); return; }
+  const cbtn = e.target.closest('[data-cards]');
+  if (cbtn) { e.preventDefault(); e.stopPropagation(); openCards(cbtn.dataset.cards); return; }
+  const gc = e.target.closest('[data-goto-cards]');
+  if (gc) { tab = 'stage1'; topic = 'all'; favOnly = false; render(); setTimeout(() => { const el = document.getElementById('cardsStrip'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
   const sr = e.target.closest('[data-series]');
   if (sr) { openSeries(sr.dataset.series); return; }
   const ep = e.target.closest('[data-ep]');
@@ -757,8 +975,18 @@ document.addEventListener('click', (e) => {
   if (cl) { closeSheet(); return; }
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && ($('#sheet').classList.contains('on') || $('#ssheet').classList.contains('on'))) { closeSheet(); return; }
+  if (e.key === 'Escape') {
+    if (cdeckEl.classList.contains('on')) { closeCards(); return; }
+    if ($('#sheet').classList.contains('on') || $('#ssheet').classList.contains('on')) { closeSheet(); return; }
+  }
+  if (cdeckEl.classList.contains('on')) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); cardNext(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); cardPrev(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#cdCard')) { e.preventDefault(); tapCard(); return; }
+    return;
+  }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.vrow, .rcard, .vrow *, .rcard *')) {
+    if (e.target.closest('button')) return;
     const row = e.target.closest('[data-vid]'); if (row) { e.preventDefault(); openVideo(row.dataset.vid); }
   }
 });
@@ -962,8 +1190,231 @@ function gotoSeries(sid){
   if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
 }
 
+/* ---------- flashcards (2026-12-25 · 1차) ---------- */
+const cdeckEl = $('#cdeck');
+let cd = null;   // { vid, deck, mode:'words'|'sayit', i, done, timer }
+
+/* TTS: 북미(en-US) 발음 고정 — en-GB·en-AU 등은 후보에서 제외 */
+const TTS = (function(){
+  const synth = window.speechSynthesis || null;
+  let voice = null;
+  const NON_NA = /(?:^|[-_])(GB|UK|AU|IN|NZ|IE|ZA|CA|SG)$/i;
+  const isUS = (v) => !!v && /^en[-_]US$/i.test(String(v.lang || '')) && !NON_NA.test(String(v.lang || ''));
+  const FEMALE = /(samantha|ava|allison|susan|aria|jenny|zira|michelle|ana|siri|flo|kathy|nicky|emma|olivia|female|woman)/i;
+  const MALE = /(david|alex|mark|guy|eric|tom|daniel|fred|junior|ralph|james|ryan|george|\bmale\b|\bman\b)/i;
+  function scoreOf(v){
+    const n = String(v.name || '');
+    let s = 0;
+    if (/^google us english/i.test(n)) s += 100;              // Android Chrome 기본 · 여성·자연스러움
+    if (FEMALE.test(n)) s += 45;                               // Samantha / Ava / Allison / Aria / Jenny / Zira …
+    if (/(natural|neural|enhanced|premium|online)/i.test(n)) s += 25;
+    if (/(compact|espeak|robot)/i.test(n)) s -= 25;
+    if (MALE.test(n)) s -= 70;
+    if (v.localService === false) s += 10;
+    return s;
+  }
+  function pick(){
+    if (!synth) return;
+    let list = [];
+    try { list = Array.from(synth.getVoices() || []); } catch(e){ list = []; }
+    const us = list.filter(isUS).sort((a, b) => scoreOf(b) - scoreOf(a));
+    voice = us[0] || null;
+    window.__ekgVoice = { count: us.length, name: voice ? voice.name : null, lang: voice ? voice.lang : null, picked: us.slice(0, 3).map(v => v.name + ' | ' + v.lang) };
+  }
+  function speak(text){
+    const t = String(text == null ? '' : text);
+    if (!synth || !t) return false;
+    try { synth.cancel(); } catch(e){}
+    if (!voice) pick();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US';
+    if (voice && isUS(voice)) u.voice = voice;   // 검증된 북미 음성만 지정. 없으면 lang=en-US 기본값
+    u.rate = 0.85; u.pitch = 1.05; u.volume = 1;
+    window.__ekgLastUtter = { text: t, lang: u.lang, voice: u.voice ? u.voice.name : null, voiceLang: u.voice ? u.voice.lang : null, rate: u.rate };
+    try { synth.speak(u); } catch(e){}
+    return true;
+  }
+  if (synth) {
+    pick();
+    try { synth.addEventListener('voiceschanged', pick); } catch(e){}
+    try { if ('onvoiceschanged' in synth) synth.onvoiceschanged = pick; } catch(e){}
+    setTimeout(pick, 250); setTimeout(pick, 1200);
+  }
+  return { speak: speak, pick: pick, isUS: isUS, get voice(){ return voice; } };
+})();
+
+function cardList(){ return cd ? (cd.mode === 'sayit' ? cd.deck.sayit : cd.deck.words) : []; }
+function cardNow(){ const a = cardList(); return a.length ? a[Math.min(cd.i, a.length - 1)] : null; }
+
+function setCardUrl(vid, mode){
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete('cards'); u.searchParams.delete('mode');
+    if (vid) { u.searchParams.set('cards', vid); if (mode === 'sayit') u.searchParams.set('mode', 'sayit'); }
+    history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + u.hash);
+  } catch(e){}
+}
+
+function openCards(vid, opts){
+  const deck = CARDS[vid]; if (!deck) return;
+  opts = opts || {};
+  if (sheet.classList.contains('on') || ssheet.classList.contains('on')) closeSheet();
+  const mode = (opts.mode === 'sayit' && deck.sayit.length) ? 'sayit' : 'words';
+  cd = { vid: vid, deck: deck, mode: mode, i: 0, done: false, timer: null };
+  cdeckEl.classList.add('on'); cdeckEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const inn = cdeckEl.querySelector('.cdeck-in'); if (inn) inn.scrollTop = 0;
+  renderCards();
+  setCardUrl(vid, mode);
+}
+
+function closeCards(){
+  stopFive();
+  cdeckEl.classList.remove('on'); cdeckEl.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  cd = null;
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
+  setCardUrl(null);
+}
+
+function cardModeSwitchLabel(){
+  const sw = $('#cdSwitch'); if (!sw || !cd) return;
+  const other = cd.mode === 'words' ? 'sayit' : 'words';
+  const has = other === 'sayit' ? cd.deck.sayit.length : cd.deck.words.length;
+  sw.hidden = !has;
+  sw.dataset.cswitch = other;
+  sw.textContent = (other === 'sayit' ? 'Say It' : 'Words') + ' →';
+}
+
+function renderCards(){
+  if (!cd) return;
+  const arr = cardList(), n = arr.length;
+  $$('.cd-mode', cdeckEl).forEach(b => {
+    const has = b.dataset.cmode === 'sayit' ? cd.deck.sayit.length : cd.deck.words.length;
+    b.hidden = !has;
+    b.setAttribute('aria-selected', b.dataset.cmode === cd.mode ? 'true' : 'false');
+  });
+  $('#cdProg').innerHTML = (cd.done ? n : cd.i + 1) + '<span>/' + n + '</span>';
+  $('#cdDots').innerHTML = arr.map((_, k) => '<span class="dot' + (cd.done || k <= cd.i ? ' on' : '') + (k === cd.i && !cd.done ? ' now' : '') + '"></span>').join('');
+  const card = $('#cdCard');
+  if (cd.done) {
+    card.hidden = true;
+    $('#cdCtl').hidden = true;
+    $('#cdTimer').classList.remove('on');
+    $('#cdDone').hidden = false;
+    $('#cdDoneSub').textContent = (cd.mode === 'sayit' ? 'Say It' : 'Words') + ' · ' + n + ' cards';
+    cardModeSwitchLabel();
+  } else {
+    card.hidden = false;
+    $('#cdCtl').hidden = false;
+    $('#cdDone').hidden = true;
+    $('#cdTimer').classList.remove('on');
+    const c = arr[Math.min(cd.i, n - 1)];
+    $('#cdIll').textContent = c.emoji;
+    $('#cdText').textContent = c.text;
+    const len = c.text.length;
+    card.dataset.long = len > 16 ? '2' : (len > 10 ? '1' : '0');
+    $('#cdPrev').disabled = cd.i === 0;
+    $('#cdNext').setAttribute('aria-label', cd.i === n - 1 ? 'Finish' : 'Next');
+    $('#cdNext').textContent = cd.i === n - 1 ? '✓' : '›';
+  }
+}
+
+function tapCard(){
+  if (!cd || cd.done) return;
+  const c = cardNow(); if (!c) return;
+  const card = $('#cdCard');
+  card.classList.remove('tap'); void card.offsetWidth; card.classList.add('tap');
+  TTS.speak(c.text);
+}
+function cardPrev(){
+  if (!cd) return;
+  stopFive();
+  if (cd.done) { cd.done = false; cd.i = cardList().length - 1; renderCards(); return; }
+  if (cd.i > 0) { cd.i--; renderCards(); }
+}
+function cardNext(){
+  if (!cd) return;
+  stopFive();
+  const n = cardList().length;
+  if (cd.done) { cd.done = false; cd.i = 0; renderCards(); return; }
+  if (cd.i < n - 1) { cd.i++; renderCards(); return; }
+  cd.done = true; renderCards(); TTS.speak('Great job!'); burstStars();
+}
+function setCardMode(mode){
+  if (!cd || mode === cd.mode) return;
+  stopFive();
+  cd.mode = mode; cd.i = 0; cd.done = false;
+  renderCards(); setCardUrl(cd.vid, cd.mode);
+}
+function restartCards(){
+  if (!cd) return;
+  stopFive(); cd.done = false; cd.i = 0; renderCards();
+}
+function watchAgain(){
+  if (!cd) return;
+  const vid = cd.vid;
+  closeCards();
+  openVideo(vid);
+}
+function burstStars(){
+  const box = $('#cdBurst'); if (!box) return;
+  box.innerHTML = '';
+  ['⭐️','✨','👏','🎉','⭐️','✨'].forEach((g, k) => {
+    const s = document.createElement('span');
+    s.textContent = g;
+    s.style.left = (10 + Math.random() * 78) + '%';
+    s.style.top = (26 + Math.random() * 44) + '%';
+    s.style.animationDelay = (k * 0.05) + 's';
+    box.appendChild(s);
+  });
+  setTimeout(() => { if (box) box.innerHTML = ''; }, 1400);
+}
+function stopFive(){
+  if (cd && cd.timer) { clearInterval(cd.timer); cd.timer = null; }
+  const box = $('#cdTimer'); if (box) box.classList.remove('on');
+  const btn = $('#cdFive'); if (btn) btn.classList.remove('on');
+}
+function startFive(){
+  if (!cd || cd.done) return;
+  if (cd.timer) { stopFive(); return; }
+  let left = 5;
+  const box = $('#cdTimer'), num = $('#cdTimerNum'), btn = $('#cdFive');
+  const disc = box.querySelector('.disc');
+  const show = () => { num.textContent = String(left); disc.classList.remove('tick'); void disc.offsetWidth; disc.classList.add('tick'); };
+  box.classList.add('on'); btn.classList.add('on');
+  show();
+  cd.timer = setInterval(() => {
+    left--;
+    if (left <= 0) {
+      stopFive();
+      const card = $('#cdCard');
+      if (card) { card.classList.add('ring'); setTimeout(() => card.classList.remove('ring'), 900); }
+      burstStars();
+      TTS.speak('Good job!');
+      return;
+    }
+    show();
+  }, 1000);
+}
+
+(function wireCards(){
+  if (!cdeckEl) return;
+  $('#cdClose').addEventListener('click', closeCards);
+  $('#cdCard').addEventListener('click', tapCard);
+  $('#cdListen').addEventListener('click', () => { if (cd && !cd.done) TTS.speak(cardNow().text); });
+  $('#cdFive').addEventListener('click', startFive);
+  $('#cdPrev').addEventListener('click', cardPrev);
+  $('#cdNext').addEventListener('click', cardNext);
+  $('#cdAgain').addEventListener('click', restartCards);
+  $('#cdWatch').addEventListener('click', watchAgain);
+  $('#cdSwitch').addEventListener('click', (e) => setCardMode(e.currentTarget.dataset.cswitch || (cd && cd.mode === 'words' ? 'sayit' : 'words')));
+  $$('.cd-mode', cdeckEl).forEach(b => b.addEventListener('click', () => setCardMode(b.dataset.cmode)));
+})();
+
 /* ---------- start ---------- */
 render();
+(function(){ const cv = QS.get('cards'); if (cv && CARDS[cv]) setTimeout(() => openCards(cv, { mode: QS.get('mode') }), 80); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }

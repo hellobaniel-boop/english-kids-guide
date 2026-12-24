@@ -139,6 +139,37 @@ ort_payload = {
     "videos": [norm_video(v, "ORT") for v in ort["videos"] if v.get("vid") and "채널 소개" not in v.get("note", "")],
 }
 
+# 플래시카드(2026-12-25 1차) — 그림 + 영어 단어/표현만. 한글 해석·번역 0건.
+cards_src = json.loads((ROOT / "flashcards.json").read_text(encoding="utf-8"))
+HANGUL = re.compile(r"[\uac00-\ud7a3\u3131-\u318e]")
+
+flashcards = {}
+cards_order = []
+for d in cards_src.get("decks", []):
+    vid = d.get("vid")
+    hit = next((v for s in series for v in s["videos"] if v["vid"] == vid), None)
+    assert hit is not None, f"flashcards: 영상 데이터에 없는 vid {vid}"
+    assert hit["title"] == d["videoTitle"], f"flashcards: 제목 불일치 {vid}: {hit['title']!r} != {d['videoTitle']!r}"
+    words = d.get("words", [])
+    sayit = d.get("sayit", [])
+    assert len(words) == 5, f"flashcards: {vid} Words는 5개여야 함 (현재 {len(words)})"
+    assert 2 <= len(sayit) <= 3, f"flashcards: {vid} Say It은 2~3개여야 함 (현재 {len(sayit)})"
+    for c in words + sayit:
+        assert c.get("text") and c.get("emoji"), f"flashcards: {vid} 빈 카드"
+        assert not HANGUL.search(c["text"] + c["emoji"]), f"flashcards: 한글 문자 발견! {vid} {c}"
+    assert not HANGUL.search(json.dumps(d, ensure_ascii=False)), f"flashcards: 한글 문자 발견! {vid}"
+    assert vid not in flashcards, f"flashcards: 중복 vid {vid}"
+    series_meta = next(s for s in series if any(v["vid"] == vid for v in s["videos"]))
+    flashcards[vid] = {
+        "vid": vid,
+        "seriesId": series_meta["id"],
+        "series": series_meta["name"],
+        "videoTitle": hit["title"],
+        "words": [{"text": c["text"], "emoji": c["emoji"]} for c in words],
+        "sayit": [{"text": c["text"], "emoji": c["emoji"]} for c in sayit],
+    }
+    cards_order.append(vid)
+
 cross = []
 for cid in data.get("bedtime_cross_refs", []):
     s = next((x for x in series if x["id"] == cid), None)
@@ -159,6 +190,8 @@ payload = {
     "legend": data["meta"]["stimulus_scale"],
     "checkedAt": data["meta"]["checked_at"],
     "levelMap": data.get("level_map"),
+    "flashcards": flashcards,
+    "cardsOrder": cards_order,
 }
 
 total_videos = sum(len(s["videos"]) for s in series)
@@ -170,6 +203,8 @@ stats = {
     "videos": total_videos,
     "embed": embed_ok,
     "linkOnly": link_only,
+    "cardDecks": len(flashcards),
+    "cards": sum(len(d["words"]) + len(d["sayit"]) for d in flashcards.values()),
 }
 
 tpl = (ROOT / "_template.html").read_text(encoding="utf-8")
@@ -180,6 +215,7 @@ out = ROOT / "index.html"
 out.write_text(html, encoding="utf-8")
 print("wrote", out, len(html), "bytes")
 print("stats:", stats)
+print(f'flashcards: {len(flashcards)} decks / {stats["cards"]} cards · 한글 문자 0건 검증 통과')
 for t in TABS:
     ss = [s for s in series if s["tab"] == t["id"]]
     print(f'  {t["label"]}: {len(ss)} series / {sum(len(s["videos"]) for s in ss)} videos')
